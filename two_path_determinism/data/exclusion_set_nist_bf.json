@@ -1,0 +1,68 @@
+{
+  "excluded_cves": [
+    "CVE-2004-1287",
+    "CVE-2006-2362",
+    "CVE-2007-1320",
+    "CVE-2007-6429",
+    "CVE-2008-4539",
+    "CVE-2013-4930",
+    "CVE-2013-4934",
+    "CVE-2014-0160",
+    "CVE-2015-0235",
+    "CVE-2015-5221",
+    "CVE-2016-7518",
+    "CVE-2016-7524",
+    "CVE-2017-17833",
+    "CVE-2017-6500",
+    "CVE-2018-14557",
+    "CVE-2018-5907",
+    "CVE-2019-13295",
+    "CVE-2019-13297",
+    "CVE-2019-14814",
+    "CVE-2021-21834",
+    "CVE-2022-34835",
+    "CVE-2023-1283",
+    "CVE-2023-2356",
+    "CVE-2023-2564",
+    "CVE-2023-3765",
+    "CVE-2024-26148"
+  ],
+  "sources": {
+    "bfcve_pages": {
+      "cves": [
+        "CVE-2004-1287",
+        "CVE-2006-2362",
+        "CVE-2007-1320",
+        "CVE-2007-6429",
+        "CVE-2008-4539",
+        "CVE-2013-4930",
+        "CVE-2013-4934",
+        "CVE-2014-0160",
+        "CVE-2015-0235",
+        "CVE-2015-5221",
+        "CVE-2017-17833",
+        "CVE-2018-14557",
+        "CVE-2019-14814",
+        "CVE-2021-21834",
+        "CVE-2022-34835",
+        "CVE-2023-1283",
+        "CVE-2023-2356",
+        "CVE-2023-2564",
+        "CVE-2023-3765",
+        "CVE-2024-26148"
+      ],
+      "origin": "pages.nist.gov/BF info/bfvul at usnistgov/BF commit dff5cb25221ee86aebbc0f792425c58bb9e3347f"
+    },
+    "sp800_231_worked_examples": {
+      "cves": [
+        "CVE-2016-7518",
+        "CVE-2016-7524",
+        "CVE-2017-6500",
+        "CVE-2018-5907",
+        "CVE-2019-13295",
+        "CVE-2019-13297"
+      ],
+      "origin": "CVE identifiers scanned from NIST SP 800-231 text (project copy bojanova2024bf___BF_NIST_specifications.txt); CVE-2014-0160 and CVE-2021-21834 already covered by bfcve_pages"
+    }
+  }
+}

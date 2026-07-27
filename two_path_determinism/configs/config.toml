@@ -1,0 +1,108 @@
+# CVE-to-BF service configuration  (MERGED).
+#
+# Produced by merging config.toml and config_ex.toml. Every key appears
+# exactly once. On any key present in both files, the value from
+# config_ex.toml wins; a key present in only one file is carried through.
+# Inline "# config_ex (was X)" notes mark the 12 keys where config_ex.toml
+# overrode config.toml. Section structure follows config.toml.
+#
+# Runtime precedence at load (unchanged, highest wins):
+#   environment variable  >  ~/.cve2bf/*.toml  >  this file  >  built-in default
+
+# --- model endpoint (vLLM /v1/completions) ---
+LLM_BASE_URL = "http://10.116.34.124:8103/v1"   # config_ex (was http://10.116.34.124:8117/v1)
+LLM_MODEL = "gemma_4_31b"                        # config_ex (was qwen3_235b_a22b)
+LLM_TIMEOUT = 120.0
+LLM_MAX_TOKENS = 8192                            # config_ex (was 1024)
+LLM_EXEMPLARS = 1
+
+# --- generation policy ---
+LLM_CONSTRAINED = true
+LLM_API_MODE = "completions"
+LLM_CLEAN_EVIDENCE = true
+
+# --- evidence fetching ---
+EVIDENCE_FETCH_ENABLED = true
+EVIDENCE_DYNAMIC_HOSTS = true
+EVIDENCE_ADVISORY_PAGES = 3                      # config_ex (was 2)
+EVIDENCE_MAX_LINKS = 5                           # config_ex (was 3)
+EVIDENCE_TIMEOUT = 20.0
+EVIDENCE_MAX_CHARS = 40000                       # config_ex (was 8000)
+EVIDENCE_RETRIES = 2
+EVIDENCE_CACHE_TTL = 3600.0
+# link-following (present only in config_ex)
+EVIDENCE_FOLLOW_LINKS = true
+EVIDENCE_FOLLOW_MAX = 3
+ALLOWED_HOSTS = [
+  "services.nvd.nist.gov",
+  "nvd.nist.gov",
+  "github.com",
+  "api.github.com",
+  "raw.githubusercontent.com",
+]
+EVIDENCE_INCLUDE_CWE = true
+EVIDENCE_INCLUDE_CVSS = true
+EVIDENCE_INCLUDE_CPE = true
+
+# --- secrets (placeholders from config_ex; prefer env vars or ~/.cve2bf/*.toml) ---
+NVD_API_KEY = "___"
+GITHUB_TOKEN = "___"
+# --- feedback gate ---
+FEEDBACK_GATE_ENABLED = true
+FEEDBACK_MAX_ROUNDS = 10                         # config_ex (was 5)
+FEEDBACK_ON_VIOLATION = true
+FEEDBACK_HISTORY_ROUNDS = 5                      # config_ex (was 3)
+CONSOLE_ROUND_ECHO = true
+
+# --- exemplars ---
+EXEMPLARS_SEND_VERIFIED = true
+EXEMPLARS_SEND_PROVISIONAL = true
+EXEMPLARS_SEND_SME_APPROVED = true
+EXEMPLARS_MAX_PER_REQUEST = 0
+
+# --- baseline / verify ---
+BASELINE_MAX_CVES = 42
+VERIFY_STRICT = true
+PROMPT_CHAR_BUDGET = 700000                      # config_ex (was 400000)
+LLM_REQUIRE_CODE_WITH_BUG = false
+LLM_REQUIRE_CODE_FIXED = false
+CATALOGUE_STATUS_FIELD = "chain_status"
+DIAGNOSIS_REPORT_ENABLED = true                  # present only in config_ex
+
+# --- paths (relative values are resolved against the app directory) ---
+CATALOGUE_PATH = "rdf_out/CATALOGUE_42_unified_cve2bf.json"
+RDF_DIR = "rdf_out"
+LOG_DIR = "logs"
+RESULTS_DIR = "results"
+REJECT_LOG = "generation_reject_log.jsonl"
+SLOTS_CORPUS_DIR = "~/.cve2bf/cves"              # config_ex (was /c/dirShafin/workstation/sLaboratory/cvelistV5/cves)
+SLOTS_OUTPUT_DIR="~/.cve2bf/slots_out"
+FILL_OUTPUT_DIR="slots_filled"
+CHAINS_OUTPUT_DIR="chains_out"
+EVIDENCE_CHAINS_OUTPUT_DIR="evidence_chains_out"
+
+# --- run mode (present only in config_ex) ---
+RUN_MODE = "ADMIN"
+
+# --- USER-role disclosure gates ---
+# Each key controls one implementation-revealing element of the web pages.
+# They apply to RUN_MODE = "USER" only; under ADMIN every element renders.
+# All default true, so removing a line restores the visible behavior.
+UI_SHOW_STEP_QUERY = true
+UI_SHOW_STEP_MODE = true
+UI_SHOW_STEP_LAYER = true
+UI_SHOW_SESSION_ID = true
+UI_SHOW_EVIDENCE_DETAILS = true
+UI_SHOW_STOPPING_POINT = true
+
+# --- navigation menu visibility ---
+# One key per menu entry; a false value removes that entry from every page.
+NAV_SHOW_HOME = true
+NAV_SHOW_SLOTS = true
+NAV_SHOW_FILL = true
+NAV_SHOW_CHAINS = true
+NAV_SHOW_EMPIRICAL = true
+NAV_SHOW_MANUAL = true
+NAV_SHOW_GLOSSARY = true
+NAV_SHOW_DOCS = true
+NAV_SHOW_NOTATION = true

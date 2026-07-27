@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cve2bf - Bugs Framework (BF) Explorer</title>
+  <!-- Google Fonts: Inter (graceful fallback to system-ui when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Stylesheet: the v2 design system plus the cve2bf extension layer -->
+  <link rel="stylesheet" href="/static/styles.css" />
+  <!-- Lucide Icons CDN (all calls are guarded; offline degrades to text) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    /* Server-injected page context (substituted by the view layer). */
+    const RUN_MODE='__CVE2BF_RUNMODE__';
+    const LLM_MODEL_NAME='__CVE2BF_MODEL__';
+    const INITIAL_ROUTE='__CVE2BF_ROUTE__';
+  </script>
+</head>
+<body>
+  <!-- Background glow effects (styled off in the light design system) -->
+  <div class="glow-bg">
+    <div class="glow-sphere glow-1"></div>
+    <div class="glow-sphere glow-2"></div>
+  </div>
+
+  <!-- Legacy shared utility navigation, restyled on the v2 tokens -->
+  __CVE2BF_NAV__
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <i data-lucide="shield-alert" class="logo-icon"></i>
+        <div>
+          <h1>cve2bf &middot; Bugs Framework (BF) Explorer</h1>
+          <p class="subtitle">CVE to BF weakness chains, slot filling, and determinism workbench</p>
+        </div>
+      </div>
+      <div class="cve-search-bar">
+        <div class="search-input-wrapper">
+          <i data-lucide="search" class="search-icon"></i>
+          <input id="cve-input" type="text" placeholder="Enter CVE ID (e.g. CVE-2014-0160)" />
+        </div>
+        <button id="analyze-btn" class="primary-btn">
+          <span id="analyze-btn-label">Run in this view</span>
+          <i data-lucide="sparkles" class="btn-icon"></i>
+        </button>
+      </div>
+      <div id="status" class="status-indicator idle" role="status" aria-live="polite">Ready</div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <div class="main-workspace">
+      <!-- Left Column: Pipeline Stages Navigator -->
+      <aside class="pipeline-aside">
+        <div class="glass-panel sidebar-card">
+          <h2>Pipeline Stages</h2>
+          <div class="pipeline-steps">
+            <button class="step-item" data-route="slots">
+              <span class="step-status-dot pending" id="dot-slots"></span>
+              <div class="step-icon-box"><i data-lucide="layout-list"></i></div>
+              <div class="step-details">
+                <span class="step-label">Stage 01</span>
+                <span class="step-title">Candidate Slots</span>
+              </div>
+            </button>
+            <button class="step-item" data-route="fill">
+              <span class="step-status-dot pending" id="dot-fill"></span>
+              <div class="step-icon-box"><i data-lucide="binary"></i></div>
+              <div class="step-details">
+                <span class="step-label">Stage 02</span>
+                <span class="step-title">LLM Slot Filling</span>
+              </div>
+            </button>
+            <button class="step-item" data-route="chains">
+              <span class="step-status-dot pending" id="dot-chains"></span>
+              <div class="step-icon-box"><i data-lucide="git-fork"></i></div>
+              <div class="step-details">
+                <span class="step-label">Stage 03</span>
+                <span class="step-title">Chains &amp; Identicality</span>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div class="glass-panel sidebar-card" style="margin-top:14px">
+          <h2>Explorer &amp; Reference</h2>
+          <div class="pipeline-steps">
+            <button class="step-item" data-route="explorer">
+              <span class="step-status-dot pending" id="dot-explorer"></span>
+              <div class="step-icon-box"><i data-lucide="share-2"></i></div>
+              <div class="step-details">
+                <span class="step-label">Knowledge Graph</span>
+                <span class="step-title">KG Explorer</span>
+              </div>
+            </button>
+            <a class="step-item" href="/manual">
+              <div class="step-icon-box"><i data-lucide="book-open"></i></div>
+              <div class="step-details">
+                <span class="step-label">Reference</span>
+                <span class="step-title">Admin Manual</span>
+              </div>
+            </a>
+            <a class="step-item" href="/glossary">
+              <div class="step-icon-box"><i data-lucide="library"></i></div>
+              <div class="step-details">
+                <span class="step-label">Reference</span>
+                <span class="step-title">Glossary</span>
+              </div>
+            </a>
+            <a class="step-item" href="/docs">
+              <div class="step-icon-box"><i data-lucide="code"></i></div>
+              <div class="step-details">
+                <span class="step-label">Reference</span>
+                <span class="step-title">API Docs</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: View Panels -->
+      <main class="content-main">
+
+        <!-- VIEW: KG EXPLORER -->
+        <section id="panel-explorer" class="step-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-num-badge"><i data-lucide="share-2" class="btn-icon"></i></div>
+              <div>
+                <h2 style="text-transform:none">CVE-to-BF Knowledge Graph Explorer</h2>
+                <p class="panel-desc">Replay NIST-verified reference chains from the graph, or generate a model proposal and inspect the verifier's ruling.</p>
+              </div>
+            </div>
+          </div>
+          <div class="explorer-grid">
+            <div class="glass-panel">
+              <h3><i data-lucide="list" class="btn-icon-sm"></i> CVE2BF mapping chains</h3>
+              <p class="text-sm text-muted">record-level subset</p>
+              <div id="explorer-list" class="list-scroll mt-8">loading...</div>
+            </div>
+            <div class="glass-panel">
+              <div class="flex-row justify-between align-center">
+                <div>
+                  <h3 id="explorer-title">Select a CVE</h3>
+                  <span id="explorer-meta" class="text-sm text-muted"></span>
+                </div>
+                <div id="explorer-actions" class="flex-row gap-8 hidden">
+                  <button class="ghost-btn" id="btn-ref">NIST-verified reference</button>
+                  <button class="ghost-btn" id="btn-gen">Generate (model)</button>
+                </div>
+              </div>
+              <div id="explorer-fig" class="mt-12 overflow-x">
+                <p class="text-muted" style="padding:32px 8px">Pick a CVE from the list to render its BF weakness chain.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: CANDIDATE SLOTS -->
+        <section id="panel-slots" class="step-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-num-badge">01</div>
+              <div>
+                <h2 style="text-transform:none">Candidate Slots &middot; empty per-CVE forms</h2>
+                <p class="panel-desc">Instantiate the pinned 22-slot dimension registry with a CVE's record metadata and explicit placeholders. Nothing is guessed.</p>
+              </div>
+            </div>
+          </div>
+          <nav class="subtabs" id="slots-tabs">
+            <button data-tab="gen" class="active">Generate for a CVE</button>
+            <button data-tab="pre">Preselected 1000</button>
+            <button data-tab="done">Generated documents</button>
+          </nav>
+          <section id="slots-pane-gen">
+            <div class="glass-panel flex-col gap-12">
+              <h3>Generate the candidate-slots document for one CVE</h3>
+              <p class="text-sm text-muted">The document instantiates the pinned dimension registry (22 slots) with this CVE's record metadata, its BF-family stratum, and explicit placeholders for the values the mapping experiment determines.</p>
+              <div class="field-row">
+                <input type="text" id="slots-cve-in" class="field-input" placeholder="CVE-2014-0160" />
+                <button id="slots-gen-btn" class="primary-btn"><span>Generate</span></button>
+                <span id="slots-gen-status" class="text-sm text-muted"></span>
+              </div>
+              <div id="slots-gen-error" class="err-block"></div>
+            </div>
+            <div id="slots-doc-view" class="mt-12"></div>
+          </section>
+          <section id="slots-pane-pre" class="hidden">
+            <div class="glass-panel flex-col gap-12">
+              <div class="flex-row align-center gap-8" style="flex-wrap:wrap">
+                <h3>The 1000 preselected CVEs</h3>
+                <span class="pill" id="slots-pre-summary"></span>
+                <span class="text-sm text-muted">stratum filter:</span>
+                <select id="slots-stratum-filter" class="field-input">
+                  <option value="">all</option><option>S1</option><option>S2</option>
+                  <option>S3</option><option>S4a</option><option>S4b</option>
+                </select>
+              </div>
+              <div class="data-table-wrap tall">
+                <table class="data" id="slots-pre-table"><thead><tr>
+                  <th>#</th><th>CVE</th><th>stratum</th><th>rank</th><th>year</th>
+                  <th>primary CWE</th><th>status</th><th></th>
+                </tr></thead><tbody></tbody></table>
+              </div>
+              <div class="field-row">
+                <button class="ghost-btn" id="slots-prev">prev 100</button>
+                <button class="ghost-btn" id="slots-next">next 100</button>
+                <span class="text-sm text-muted" id="slots-pre-page"></span>
+              </div>
+            </div>
+          </section>
+          <section id="slots-pane-done" class="hidden">
+            <div class="glass-panel flex-col gap-12">
+              <div class="flex-row align-center gap-8">
+                <h3>Generated documents</h3>
+                <span class="pill" id="slots-done-count"></span>
+              </div>
+              <div class="data-table-wrap tall">
+                <table class="data" id="slots-done-table"><thead><tr>
+                  <th>CVE</th><th>stratum</th><th>primary CWE</th><th>generated at</th>
+                  <th>content sha256</th><th></th>
+                </tr></thead><tbody></tbody></table>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- VIEW: LLM SLOT FILLING -->
+        <section id="panel-fill" class="step-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-num-badge">02</div>
+              <div>
+                <h2 style="text-transform:none">LLM Slot Filling &middot; model fills the form</h2>
+                <p class="panel-desc">The configured vLLM model fills the empty form from the CVE's own record evidence under a schema constrained to the pinned BF taxonomy. Every run is stored for determinism comparison.</p>
+              </div>
+            </div>
+          </div>
+          <nav class="subtabs" id="fill-tabs">
+            <button data-tab="one" class="active">Fill one CVE</button>
+            <button data-tab="batch">Fill a batch</button>
+            <button data-tab="runs">Fill runs</button>
+            <button data-tab="det">Fill determinism</button>
+          </nav>
+          <section id="fill-pane-one">
+            <div class="glass-panel flex-col gap-12">
+              <h3>Fill the empty form for one CVE with the model</h3>
+              <p class="text-sm text-muted">The empty candidate-slots form (generated on the fly if absent) is sent to the configured vLLM model with only the CVE's own record evidence. Enumerable axes are schema-constrained to the pinned BF taxonomy. Every run is stored separately so repeated fills can be compared for determinism.</p>
+              <div class="field-row">
+                <input type="text" id="fill-one-cve" class="field-input" placeholder="CVE-2014-0160" />
+                <button id="fill-one-btn" class="primary-btn"><span>Fill with model</span></button>
+                <span id="fill-one-status" class="text-sm text-muted"></span>
+              </div>
+              <div id="fill-one-error" class="err-block"></div>
+            </div>
+            <div id="fill-run-view" class="mt-12"></div>
+          </section>
+          <section id="fill-pane-batch" class="hidden">
+            <div class="glass-panel flex-col gap-12">
+              <h3>Fill a batch (one CVE per line, at most 50)</h3>
+              <textarea id="fill-batch-cves" class="field-input" placeholder="CVE-2014-0160&#10;CVE-2022-34835"></textarea>
+              <div class="field-row">
+                <button id="fill-batch-btn" class="primary-btn"><span>Fill batch</span></button>
+                <span id="fill-batch-status" class="text-sm text-muted"></span>
+              </div>
+              <div id="fill-batch-error" class="err-block"></div>
+              <div id="fill-batch-result" class="mt-8"></div>
+            </div>
+          </section>
+          <section id="fill-pane-runs" class="hidden">
+            <div class="glass-panel flex-col gap-12">
+              <div class="flex-row align-center gap-8">
+                <h3>Recorded fill runs</h3>
+                <span class="pill" id="fill-runs-count"></span>
+              </div>
+              <div class="data-table-wrap tall">
+                <table class="data" id="fill-runs-table"><thead><tr>
+                  <th>run</th><th>CVE</th><th>stratum</th><th>model</th><th>temp</th>
+                  <th>domain checks</th><th>filled at</th><th></th>
+                </tr></thead><tbody></tbody></table>
+              </div>
+            </div>
+          </section>
+          <section id="fill-pane-det" class="hidden">
+            <div class="glass-panel flex-col gap-12">
+              <h3>Fill-level determinism (BF-specification determinism of the filled forms)</h3>
+              <p class="text-sm text-muted">Every CVE with at least 2 stored fill runs is scored: whole-matrix agreement F over all fill pairs, per-slot agreement (the cross-CVE mean is the slot's stability), a chance-corrected Fleiss-style kappa per slot with its Landis and Koch band, the per-slot variant profile, and the chain-impact association (how often chains diverge when a slot disagrees versus when it agrees; associational, not causal).</p>
+              <div id="fill-det-summary" class="text-sm text-muted">loading...</div>
+            </div>
+            <div class="glass-panel flex-col gap-12 mt-12">
+              <h3>Slot stability, most stable first</h3>
+              <div id="fill-det-bars"></div>
+            </div>
+            <div class="glass-panel flex-col gap-12 mt-12">
+              <h3>Chance-corrected agreement per slot (Fleiss kappa)</h3>
+              <div class="data-table-wrap mid">
+                <table class="data" id="fill-det-kappa"><thead><tr><th>slot</th><th>mean agreement</th>
+                  <th>kappa</th><th>band</th><th>po</th><th>pe</th></tr></thead><tbody></tbody></table>
+              </div>
+            </div>
+            <div class="glass-panel flex-col gap-12 mt-12">
+              <h3>Chain impact per slot (risk difference)</h3>
+              <p class="text-sm text-muted" id="fill-det-impact-note"></p>
+              <div class="data-table-wrap mid">
+                <table class="data" id="fill-det-impact"><thead><tr><th>slot</th>
+                  <th>P(chain diff | slot diff)</th><th>n</th>
+                  <th>P(chain diff | slot agree)</th><th>n</th><th>impact</th></tr>
+                </thead><tbody></tbody></table>
+              </div>
+            </div>
+            <div class="glass-panel flex-col gap-12 mt-12">
+              <h3>Per-CVE fill groups</h3>
+              <div class="data-table-wrap mid">
+                <table class="data" id="fill-det-cves"><thead><tr><th>CVE</th><th>fills k</th>
+                  <th>pairs</th><th>whole-matrix F</th><th>Wilson 95%</th>
+                  <th>least stable slots</th></tr></thead><tbody></tbody></table>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- VIEW: CHAINS AND IDENTICALITY -->
+        <section id="panel-chains" class="step-panel">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <div class="panel-num-badge">03</div>
+              <div>
+                <h2 style="text-transform:none">BF Chains &amp; Identicality &middot; generate and compare</h2>
+                <p class="panel-desc">Generate BF weakness chains, browse the cumulative chains files, and measure exact and structural determinism within and across the two generation paths.</p>
+              </div>
+            </div>
+          </div>
+          <nav class="subtabs" id="chains-tabs">
+            <button data-tab="browse" class="active">Chains browser</button>
+            <button data-tab="dash">Identicality dashboard</button>
+            <button data-tab="cross">Path comparison</button>
+          </nav>
+          <section id="chains-pane-browse">
+            <div class="glass-panel flex-col gap-12">
+              <div class="flex-row justify-between align-center" style="flex-wrap:wrap;gap:8px">
+                <div class="flex-row align-center gap-8">
+                  <h3>Cumulative chains files</h3>
+                  <span class="pill" id="chains-files-count"></span>
+                </div>
+                <div class="field-row">
+                  <input type="text" id="chains-gen-cve" class="field-input" placeholder="CVE-2014-0160" size="16" />
+                  <label class="text-sm text-muted"><input type="checkbox" id="chains-gen-mock" /> mock</label>
+                  <button class="primary-btn" id="chains-gen-btn"><span>generate 1 run</span></button>
+                  <span id="chains-gen-msg" class="text-sm text-muted"></span>
+                </div>
+              </div>
+              <div class="data-table-wrap mid">
+                <table class="data"><thead><tr><th>CVE</th><th>slot-matrix groups</th><th>chains</th><th></th></tr></thead>
+                <tbody id="chains-files-body"></tbody></table>
+              </div>
+            </div>
+            <div id="chains-view" class="mt-12"></div>
+          </section>
+          <section id="chains-pane-dash" class="hidden">
+            <div class="glass-panel flex-col gap-12">
+              <div class="flex-row align-center gap-8">
+                <h3>Batch identicality</h3>
+                <label class="text-sm text-muted"><input type="checkbox" id="chains-x-mock" /> exclude mock groups</label>
+              </div>
+              <div id="chains-dash-summary" class="text-sm text-muted"></div>
+              <div class="step-grid grid-2">
+                <div>
+                  <h4>Distribution of exact determinism D across groups</h4>
+                  <div id="chains-histD"></div>
+                </div>
+                <div>
+                  <h4>Mean per-axis agreement</h4>
+                  <div id="chains-axes"></div>
+                </div>
+              </div>
+              <div class="data-table-wrap tall">
+                <table class="data"><thead><tr>
+                  <th>CVE</th><th>group</th><th>k</th><th>D exact</th><th>Wilson 95%</th>
+                  <th>S structural</th><th>variants</th><th>modal share</th><th>entropy</th><th>mock</th>
+                </tr></thead><tbody id="chains-dash-body"></tbody></table>
+              </div>
+            </div>
+          </section>
+          <section id="chains-pane-cross" class="hidden">
+            <div class="glass-panel flex-col gap-12">
+              <h3>Path comparison: dimension-mediated chain versus direct evidence chain</h3>
+              <p class="text-sm text-muted">For every CVE with both a slots-based chains file and an evidence-based chains file, one chain per path is pinned by the modal-then-medoid rule, and the two pinned chains are compared. This is convergent validity: if the 22 dimensions determine the chain, the dimension-mediated chain should match the direct evidence chain. Exact match is strict; structural similarity S is graded (0 to 1); per-axis agreement shows where the two paths agree and diverge.</p>
+              <div class="field-row">
+                <b class="text-sm">Generate evidence chains</b>
+                <input id="chains-ev-cve" class="field-input" placeholder="CVE-2022-34835" />
+                <span class="text-sm text-muted">rounds</span>
+                <input id="chains-ev-rounds" class="field-input num" type="number" value="10" min="1" max="50" />
+                <button class="primary-btn" id="chains-ev-btn"><span>generate</span></button>
+                <span id="chains-ev-status" class="text-sm text-muted"></span>
+              </div>
+              <div id="chains-cross-summary" class="text-sm text-muted">loading...</div>
+            </div>
+            <div class="glass-panel flex-col gap-12 mt-12">
+              <h3>Per-axis agreement between the two paths</h3>
+              <div id="chains-cross-bars"></div>
+            </div>
+            <div class="glass-panel flex-col gap-12 mt-12">
+              <h3>Per-CVE comparison</h3>
+              <div class="data-table-wrap mid">
+                <table class="data" id="chains-cross-cves"><thead><tr><th>CVE</th><th>exact</th>
+                  <th>S</th><th>sink final error</th><th>root cause</th>
+                  <th>chain length</th><th>slots pin</th><th>evidence pin</th></tr>
+                </thead><tbody></tbody></table>
+              </div>
+            </div>
+          </section>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Footer -->
+    __CVE2BF_FOOTER__
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

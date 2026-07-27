@@ -1,0 +1,28 @@
+{
+  "E2_MIN_WORDS": 20,
+  "S4_breakdown": {
+    "cwe-not-in-current-bf-scope": 36245,
+    "no-usable-cwe": 168080
+  },
+  "corpus": "CVEProject/cvelistV5",
+  "corpus_commit": "2a924567a8ba7f4c4c7f64e9e264233050de48c0",
+  "corpus_commit_date": "2026-07-06T02:50:39+00:00",
+  "cwe_source_counts_eligible": {
+    "adp": 27939,
+    "cna": 121920,
+    "none": 168080
+  },
+  "deviation_DEV1": "NVD API unreachable in environment; primary CWE from record CNA then ADP problemTypes; NVD-first re-resolution left as a local re-run option",
+  "frame_size_N": 317939,
+  "records_parsed": 363394,
+  "removed_E1_not_published": 17642,
+  "removed_E2_short_description": 27792,
+  "removed_E3_no_reference": 0,
+  "removed_E4_nist_bf_exclusion": 21,
+  "strata_sizes": {
+    "S1": 55798,
+    "S2": 40803,
+    "S3": 17013,
+    "S4": 204325
+  }
+}

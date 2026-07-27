@@ -1,0 +1,4533 @@
+[
+  {
+    "cve": "CVE-2016-15055",
+    "evidence_pin": {
+      "chosen_index": 1,
+      "chosen_run_id": "8faa357e91b251fae4a85fcc391045ceceed3b5275718ed9cb847fe47aeb32f3",
+      "chosen_variant_size": 4,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 0.8,
+      "n_variants": 2,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2016-15055",
+        "failures": [
+          {
+            "class": "TPR"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Untrusted Pointer",
+            "class": "TCM",
+            "consequence": "Memory Leak",
+            "is_final": false,
+            "operation": "Read",
+            "step": 1
+          },
+          {
+            "cause": "Untrusted Pointer",
+            "class": "TCM",
+            "consequence": "Memory Leak",
+            "is_final": true,
+            "operation": "Read",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "8faa357e91b251fae4a85fcc391045ceceed3b5275718ed9cb847fe47aeb32f3",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "89813263e0d349aeb4f39c59e029fc90f4ed0479b1aa444c853b40d48c1460ff",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": true,
+          "n_fetch_failures": 5
+        },
+        "generated_at": "2026-07-08T19:53:22.000201+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "6ea091e3c0fdcfa0824b3e428aadc8a5728b2269bc9ab0eec705dc5534ee7866",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Memory Leak' is a final error but is_final is false",
+            "operation 'Read' fixes class 'MUS', but the weakness is labeled 'TCM'",
+            "operation 'Read' fixes class 'MUS', but the weakness is labeled 'TCM'"
+          ],
+          "ok": false,
+          "warnings": [
+            "root cause 'Untrusted Pointer' is a fault, not a bug; valid only for a hardware-defect-induced root"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "8faa357e91b251fae4a85fcc391045ceceed3b5275718ed9cb847fe47aeb32f3",
+            "8faa357e91b251fae4a85fcc391045ceceed3b5275718ed9cb847fe47aeb32f3",
+            "8faa357e91b251fae4a85fcc391045ceceed3b5275718ed9cb847fe47aeb32f3",
+            "8faa357e91b251fae4a85fcc391045ceceed3b5275718ed9cb847fe47aeb32f3"
+          ],
+          "size": 4
+        },
+        {
+          "run_ids": [
+            "d7938b8cd8c20ab0c837dcd5f744b11d9ea6dfc752b30e9c6ccd2a7645d6bb72"
+          ],
+          "size": 1
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+      "chosen_variant_size": 100,
+      "k": 100,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "MUS -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2016-15055",
+        "failures": [
+          {
+            "class": "ACE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Invalid Data",
+            "class": "MUS",
+            "consequence": "Corrupted Data",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Corrupted Data",
+            "class": "MUS",
+            "consequence": "Buffer Overflow",
+            "is_final": true,
+            "operation": "Write",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "89813263e0d349aeb4f39c59e029fc90f4ed0479b1aa444c853b40d48c1460ff",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 5
+        },
+        "generated_at": "2026-07-08T05:21:58.674652+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "418ab8a5ad1c0da340b6a9b02c357c5e4030352494001b4f80b05856b137faa1",
+        "slot_doc_content_sha256": "d6d8dba41e0938e767c7009201547cf25ef03e388a2bed008795703d71332dfa",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [],
+          "ok": false,
+          "warnings": [
+            "root cause 'Invalid Data' is a fault, not a bug; valid only for a hardware-defect-induced root"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8",
+            "98c4fb882ca117e57553016df7e32c9e9f198fcb246c60242d55205dff0e6ab8"
+          ],
+          "size": 100
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2018-7834",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "222c3f50dfe8bbb7e015edb8d2318deb34faad76e037e26ebad621082e654963",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2018-7834",
+        "failures": [
+          {
+            "class": "DOS"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Untrusted Pointer",
+            "class": "TCM",
+            "consequence": "Uninitialized Pointer Dereference",
+            "is_final": false,
+            "operation": "Read",
+            "step": 1
+          },
+          {
+            "cause": "Untrusted Pointer",
+            "class": "TCM",
+            "consequence": "Memory Leak",
+            "is_final": true,
+            "operation": "Write",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "222c3f50dfe8bbb7e015edb8d2318deb34faad76e037e26ebad621082e654963",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "a0d30cd8fc8711388d6b0b910f4e9234f427c4e0338ea1028aaf183e74fe45cd",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 1
+        },
+        "generated_at": "2026-07-08T19:53:33.179160+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "826d453af1a4bf244379538c16e8e4af02960d4f1bd05d716278efbfdd4ce2ab",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Uninitialized Pointer Dereference' is a final error but is_final is false",
+            "operation 'Read' fixes class 'MUS', but the weakness is labeled 'TCM'",
+            "operation 'Write' fixes class 'MUS', but the weakness is labeled 'TCM'"
+          ],
+          "ok": false,
+          "warnings": [
+            "root cause 'Untrusted Pointer' is a fault, not a bug; valid only for a hardware-defect-induced root"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "222c3f50dfe8bbb7e015edb8d2318deb34faad76e037e26ebad621082e654963",
+            "222c3f50dfe8bbb7e015edb8d2318deb34faad76e037e26ebad621082e654963",
+            "222c3f50dfe8bbb7e015edb8d2318deb34faad76e037e26ebad621082e654963",
+            "222c3f50dfe8bbb7e015edb8d2318deb34faad76e037e26ebad621082e654963",
+            "222c3f50dfe8bbb7e015edb8d2318deb34faad76e037e26ebad621082e654963"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "d69faaf5783847571cfd13c9c03735f108fd8b9e572541716b29bde57a1a4c0e",
+      "chosen_variant_size": 4,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 0.8,
+      "n_variants": 2,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "DVL -> DVR -> MAD -> MMN -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2018-7834",
+        "failures": [
+          {
+            "class": "ACE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Untrusted Pointer",
+            "class": "DVL",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 1
+          },
+          {
+            "cause": "Invalid Data",
+            "class": "DVR",
+            "consequence": "Corrupted Data",
+            "is_final": false,
+            "operation": "Verify",
+            "step": 2
+          },
+          {
+            "cause": "Corrupted Data",
+            "class": "MAD",
+            "consequence": "NULL Pointer",
+            "is_final": false,
+            "operation": "Dereference",
+            "step": 3
+          },
+          {
+            "cause": "NULL Pointer",
+            "class": "MMN",
+            "consequence": "Insufficient Size",
+            "is_final": false,
+            "operation": "Allocate",
+            "step": 4
+          },
+          {
+            "cause": "Insufficient Size",
+            "class": "MUS",
+            "consequence": "Buffer Overflow",
+            "is_final": true,
+            "operation": "Write",
+            "step": 5
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "d69faaf5783847571cfd13c9c03735f108fd8b9e572541716b29bde57a1a4c0e",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "a0d30cd8fc8711388d6b0b910f4e9234f427c4e0338ea1028aaf183e74fe45cd",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 1
+        },
+        "generated_at": "2026-07-08T19:53:55.158570+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "df71a0fa94d550f97b18776d821753851e715e15f79ad74bd144c8082970ba79",
+        "slot_doc_content_sha256": "053b16564bf4e69d044da47573ebc242e1d8753280a96c0a8fb1dd3724cb277d",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [],
+          "ok": false,
+          "warnings": [
+            "root cause 'Untrusted Pointer' is a fault, not a bug; valid only for a hardware-defect-induced root",
+            "operation 'Verify' is not a known direct predecessor of 'Dereference' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Dereference' is not a known direct predecessor of 'Allocate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "class 'DVR' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use",
+            "class 'MAD' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use",
+            "class 'MMN' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "d69faaf5783847571cfd13c9c03735f108fd8b9e572541716b29bde57a1a4c0e",
+            "d69faaf5783847571cfd13c9c03735f108fd8b9e572541716b29bde57a1a4c0e",
+            "d69faaf5783847571cfd13c9c03735f108fd8b9e572541716b29bde57a1a4c0e",
+            "d69faaf5783847571cfd13c9c03735f108fd8b9e572541716b29bde57a1a4c0e"
+          ],
+          "size": 4
+        },
+        {
+          "run_ids": [
+            "132933d5dcb6958a704ec51c87da7a82d47a9bbd177b8c802fe11b2b7af0fd8e"
+          ],
+          "size": 1
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2020-1695",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "46fca95ac1918eaae9f432293ffb1c6a8228c6bf0fc8feb2f345a45e2981134d",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2020-1695",
+        "failures": [
+          {
+            "class": "IEX"
+          },
+          {
+            "class": "IEX"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 1
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Invalid Data",
+            "is_final": true,
+            "operation": "Sanitize",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "46fca95ac1918eaae9f432293ffb1c6a8228c6bf0fc8feb2f345a45e2981134d",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "fb2c7e51ba14dc77a77ebf41eb35b4ea5e34cdacc2172793f0cf25b612803303",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 3
+        },
+        "generated_at": "2026-07-08T19:53:47.150114+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "d51f49cb357694f5ba35879237e504dc96a167b9d69df7b60c8c05e9609b491b",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "is_final is true but 'Invalid Data' is not a final-error value",
+            "operation 'Validate' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'"
+          ],
+          "ok": false,
+          "warnings": []
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "46fca95ac1918eaae9f432293ffb1c6a8228c6bf0fc8feb2f345a45e2981134d",
+            "46fca95ac1918eaae9f432293ffb1c6a8228c6bf0fc8feb2f345a45e2981134d",
+            "46fca95ac1918eaae9f432293ffb1c6a8228c6bf0fc8feb2f345a45e2981134d",
+            "46fca95ac1918eaae9f432293ffb1c6a8228c6bf0fc8feb2f345a45e2981134d",
+            "46fca95ac1918eaae9f432293ffb1c6a8228c6bf0fc8feb2f345a45e2981134d"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 10,
+      "chosen_run_id": "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+      "chosen_variant_size": 73,
+      "k": 86,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 0.8488,
+      "n_variants": 4,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL -> MUS -> DVL",
+        "coerce_notes": [],
+        "cve": "CVE-2020-1695",
+        "failures": [
+          {
+            "class": "DOS"
+          },
+          {
+            "class": "TPR"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "DVL",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 1
+          },
+          {
+            "cause": "Erroneous Code",
+            "class": "MUS",
+            "consequence": "Tampered Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 2
+          },
+          {
+            "cause": "Wrong Code",
+            "class": "DVL",
+            "consequence": "Corrupted Data",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 3
+          },
+          {
+            "cause": "Mismatched Operation",
+            "class": "MUS",
+            "consequence": "Distorted Value",
+            "is_final": false,
+            "operation": "Read",
+            "step": 4
+          },
+          {
+            "cause": "Under-Restrictive Policy",
+            "class": "DVL",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 5
+          },
+          {
+            "cause": "Over-Restrictive Policy",
+            "class": "MUS",
+            "consequence": "NULL Pointer",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 6
+          },
+          {
+            "cause": "Missing Modifier",
+            "class": "DVL",
+            "consequence": "Forbidden Address",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 7
+          },
+          {
+            "cause": "Wrong Modifier",
+            "class": "MUS",
+            "consequence": "Hardcoded Address",
+            "is_final": false,
+            "operation": "Clear",
+            "step": 8
+          },
+          {
+            "cause": "Anonymous Scope",
+            "class": "DVL",
+            "consequence": "Single Owned Address",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 9
+          },
+          {
+            "cause": "Wrong Scope",
+            "class": "MUS",
+            "consequence": "Wild Pointer",
+            "is_final": false,
+            "operation": "Write",
+            "step": 10
+          },
+          {
+            "cause": "Missing Qualifier",
+            "class": "DVL",
+            "consequence": "Dangling Pointer",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 11
+          },
+          {
+            "cause": "Wrong Qualifier",
+            "class": "MUS",
+            "consequence": "Overbound Pointer",
+            "is_final": false,
+            "operation": "Read",
+            "step": 12
+          },
+          {
+            "cause": "Incomplete Type",
+            "class": "DVL",
+            "consequence": "Underbound Pointer",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 13
+          },
+          {
+            "cause": "Wrong Type",
+            "class": "MUS",
+            "consequence": "Cast Pointer",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 14
+          },
+          {
+            "cause": "Wrong Argument",
+            "class": "DVL",
+            "consequence": "Downcast Pointer",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 15
+          },
+          {
+            "cause": "Wrong Argument Type",
+            "class": "MUS",
+            "consequence": "Wrong Position Pointer",
+            "is_final": false,
+            "operation": "Clear",
+            "step": 16
+          },
+          {
+            "cause": "Wrong Function Resolved",
+            "class": "DVL",
+            "consequence": "Wrong Index",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 17
+          },
+          {
+            "cause": "Wrong Generic Function Bound",
+            "class": "MUS",
+            "consequence": "Wrong Object Resolved",
+            "is_final": false,
+            "operation": "Write",
+            "step": 18
+          },
+          {
+            "cause": "Wrong Generic Type",
+            "class": "DVL",
+            "consequence": "Wrong Object Type Resolved",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 19
+          },
+          {
+            "cause": "Wrong Overloaded Function Bound",
+            "class": "MUS",
+            "consequence": "Wrong Type Resolved",
+            "is_final": false,
+            "operation": "Read",
+            "step": 20
+          },
+          {
+            "cause": "Wrong Overridden Function Bound",
+            "class": "DVL",
+            "consequence": "Wrong Value",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 21
+          },
+          {
+            "cause": "Wrong Result",
+            "class": "MUS",
+            "consequence": "Truncated Value",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 22
+          },
+          {
+            "cause": "Wrong Size",
+            "class": "DVL",
+            "consequence": "Rounded Value",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 23
+          },
+          {
+            "cause": "Wrong Type",
+            "class": "MUS",
+            "consequence": "Flipped Sign",
+            "is_final": false,
+            "operation": "Clear",
+            "step": 24
+          },
+          {
+            "cause": "Wrong Value",
+            "class": "DVL",
+            "consequence": "Wrap Around",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 25
+          },
+          {
+            "cause": "Insufficient Size",
+            "class": "MUS",
+            "consequence": "Buffer Overflow",
+            "is_final": false,
+            "operation": "Write",
+            "step": 26
+          },
+          {
+            "cause": "Over Range",
+            "class": "DVL",
+            "consequence": "Buffer Over-Read",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 27
+          },
+          {
+            "cause": "Under Range",
+            "class": "MUS",
+            "consequence": "Buffer Underflow",
+            "is_final": false,
+            "operation": "Read",
+            "step": 28
+          },
+          {
+            "cause": "Wrap Around",
+            "class": "DVL",
+            "consequence": "Buffer Under-Read",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 29
+          },
+          {
+            "cause": "Wrong Argument",
+            "class": "MUS",
+            "consequence": "Command Injection",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 30
+          },
+          {
+            "cause": "Wrong Argument Type",
+            "class": "DVL",
+            "consequence": "File Injection",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 31
+          },
+          {
+            "cause": "Wrong Function Resolved",
+            "class": "MUS",
+            "consequence": "Parameter Injection",
+            "is_final": false,
+            "operation": "Clear",
+            "step": 32
+          },
+          {
+            "cause": "Wrong Generic Function Bound",
+            "class": "DVL",
+            "consequence": "Query Injection",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 33
+          },
+          {
+            "cause": "Wrong Generic Type",
+            "class": "MUS",
+            "consequence": "Source Code Injection",
+            "is_final": false,
+            "operation": "Write",
+            "step": 34
+          },
+          {
+            "cause": "Wrong Overloaded Function Bound",
+            "class": "DVL",
+            "consequence": "Subtype Confusion",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 35
+          },
+          {
+            "cause": "Wrong Overridden Function Bound",
+            "class": "MUS",
+            "consequence": "Type Confusion",
+            "is_final": false,
+            "operation": "Read",
+            "step": 36
+          },
+          {
+            "cause": "Wrong Result",
+            "class": "DVL",
+            "consequence": "Undefined",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 37
+          },
+          {
+            "cause": "Wrong Size",
+            "class": "MUS",
+            "consequence": "Uninitialized Object",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 38
+          },
+          {
+            "cause": "Wrong Type",
+            "class": "DVL",
+            "consequence": "Uninitialized Pointer Dereference",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 39
+          },
+          {
+            "cause": "Wrong Value",
+            "class": "MUS",
+            "consequence": "Untrusted Pointer Dereference",
+            "is_final": false,
+            "operation": "Clear",
+            "step": 40
+          },
+          {
+            "cause": "Insufficient Size",
+            "class": "DVL",
+            "consequence": "Use After Deallocate",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 41
+          },
+          {
+            "cause": "Over Range",
+            "class": "MUS",
+            "consequence": "Wrap Around",
+            "is_final": false,
+            "operation": "Write",
+            "step": 42
+          },
+          {
+            "cause": "Under Range",
+            "class": "DVL",
+            "consequence": "Wrong Access Function",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 43
+          },
+          {
+            "cause": "Wrap Around",
+            "class": "MUS",
+            "consequence": "Wrong Access Object",
+            "is_final": false,
+            "operation": "Read",
+            "step": 44
+          },
+          {
+            "cause": "Wrong Argument",
+            "class": "DVL",
+            "consequence": "Wrong Access Type",
+            "is_final": true,
+            "operation": "Validate",
+            "step": 45
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "fb2c7e51ba14dc77a77ebf41eb35b4ea5e34cdacc2172793f0cf25b612803303",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": true,
+          "n_fetch_failures": 3
+        },
+        "generated_at": "2026-07-08T05:28:55.936837+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "15727f635bb0b877793251097f22dd1255762e5b7e5d5fd917dbf42984c543a2",
+        "slot_doc_content_sha256": "38a28570fd7d7fbc89ac94b9265046de0de71076aaa105e6d1b1d99375714465",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Buffer Overflow' is a final error but is_final is false",
+            "consequence 'Buffer Over-Read' is a final error but is_final is false",
+            "consequence 'Buffer Underflow' is a final error but is_final is false",
+            "consequence 'Buffer Under-Read' is a final error but is_final is false",
+            "consequence 'Command Injection' is a final error but is_final is false",
+            "consequence 'File Injection' is a final error but is_final is false",
+            "consequence 'Parameter Injection' is a final error but is_final is false",
+            "consequence 'Query Injection' is a final error but is_final is false",
+            "consequence 'Source Code Injection' is a final error but is_final is false",
+            "consequence 'Type Confusion' is a final error but is_final is false",
+            "consequence 'Undefined' is a final error but is_final is false",
+            "consequence 'Uninitialized Object' is a final error but is_final is false",
+            "consequence 'Uninitialized Pointer Dereference' is a final error but is_final is false",
+            "consequence 'Untrusted Pointer Dereference' is a final error but is_final is false",
+            "consequence 'Use After Deallocate' is a final error but is_final is false",
+            "consequence 'Wrong Access Function' is a final error but is_final is false",
+            "consequence 'Wrong Access Object' is a final error but is_final is false",
+            "<Under Range, Read> -> Buffer Underflow is invalid: operation is Read but the final error is about writing",
+            "error 'Overbound Pointer' is a Address fault but next cause 'Incomplete Type' is a Type fault; types must match",
+            "error 'Underbound Pointer' is a Address fault but next cause 'Wrong Type' is a Type fault; types must match",
+            "error 'Cast Pointer' is a Type fault but next cause 'Wrong Argument' is a Data fault; types must match",
+            "error 'Wrong Position Pointer' is a Address fault but next cause 'Wrong Function Resolved' is a Name fault; types must match",
+            "error 'Wrong Index' is a Data fault but next cause 'Wrong Generic Function Bound' is a Name fault; types must match",
+            "error 'Wrong Object Resolved' is a Name fault but next cause 'Wrong Generic Type' is a Type fault; types must match",
+            "error 'Rounded Value' is a Data fault but next cause 'Wrong Type' is a Type fault; types must match",
+            "error 'Wrap Around' is a Data fault but next cause 'Insufficient Size' is a Size fault; types must match",
+            "error 'Subtype Confusion' is a Type fault but next cause 'Wrong Overridden Function Bound' is a Name fault; types must match"
+          ],
+          "ok": false,
+          "warnings": [
+            "operation 'Write' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Read' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Read' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Validate' is not a known direct predecessor of 'Initialize Object' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Initialize Object' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Clear' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Clear' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Write' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Read' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Read' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Validate' is not a known direct predecessor of 'Initialize Object' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Initialize Object' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Clear' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Clear' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Write' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Read' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Read' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Validate' is not a known direct predecessor of 'Initialize Object' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Initialize Object' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Clear' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Clear' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Write' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Read' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Read' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Validate' is not a known direct predecessor of 'Initialize Object' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Initialize Object' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Clear' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Clear' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Write' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Read' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Read' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Validate' is not a known direct predecessor of 'Initialize Object' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Initialize Object' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Clear' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Clear' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Write' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Read' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Read' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938",
+            "55b76c7c6d64c6653f8fb9827fec2f38b7a39039a494296557833da474328938"
+          ],
+          "size": 73
+        },
+        {
+          "run_ids": [
+            "4be862e59307e355b461278c063251adb06cb7618607840237ab61115e8e74a0",
+            "4be862e59307e355b461278c063251adb06cb7618607840237ab61115e8e74a0",
+            "4be862e59307e355b461278c063251adb06cb7618607840237ab61115e8e74a0",
+            "4be862e59307e355b461278c063251adb06cb7618607840237ab61115e8e74a0",
+            "4be862e59307e355b461278c063251adb06cb7618607840237ab61115e8e74a0",
+            "4be862e59307e355b461278c063251adb06cb7618607840237ab61115e8e74a0",
+            "4be862e59307e355b461278c063251adb06cb7618607840237ab61115e8e74a0",
+            "4be862e59307e355b461278c063251adb06cb7618607840237ab61115e8e74a0",
+            "4be862e59307e355b461278c063251adb06cb7618607840237ab61115e8e74a0",
+            "4be862e59307e355b461278c063251adb06cb7618607840237ab61115e8e74a0"
+          ],
+          "size": 10
+        },
+        {
+          "run_ids": [
+            "e5ed8e972acb44b79806fc51599ec44504895436fefc755c9fc0690bad1ff06d",
+            "e5ed8e972acb44b79806fc51599ec44504895436fefc755c9fc0690bad1ff06d"
+          ],
+          "size": 2
+        },
+        {
+          "run_ids": [
+            "2d5b25f6a86580bf660e435db187af9c070131e44d050236fc88c882fdd85c8a"
+          ],
+          "size": 1
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2021-21019",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "2ada786c3241b9ed17d013d2acc58abb59ebe95ceba59b7a4c259a8bfb4528d3",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "DCL -> DCL",
+        "coerce_notes": [],
+        "cve": "CVE-2021-21019",
+        "failures": [
+          {
+            "class": "RCE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Untrusted Pointer",
+            "class": "DCL",
+            "consequence": "Memory Leak",
+            "is_final": false,
+            "operation": "Read",
+            "step": 1
+          },
+          {
+            "cause": "Untrusted Pointer",
+            "class": "DCL",
+            "consequence": "Memory Leak",
+            "is_final": true,
+            "operation": "Write",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "2ada786c3241b9ed17d013d2acc58abb59ebe95ceba59b7a4c259a8bfb4528d3",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "8e37efe76d65233261f57a65d9f4c5ce44183555f6c1b0a7c36c5fdee8f52d6e",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 3
+        },
+        "generated_at": "2026-07-08T19:56:06.082574+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "d78f350502d567999ae4563278c256e7f72c8500b5343cc6e8690799d8d5934a",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Memory Leak' is a final error but is_final is false",
+            "operation 'Read' fixes class 'MUS', but the weakness is labeled 'DCL'",
+            "operation 'Write' fixes class 'MUS', but the weakness is labeled 'DCL'"
+          ],
+          "ok": false,
+          "warnings": [
+            "root cause 'Untrusted Pointer' is a fault, not a bug; valid only for a hardware-defect-induced root",
+            "class 'DCL' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use",
+            "class 'DCL' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "2ada786c3241b9ed17d013d2acc58abb59ebe95ceba59b7a4c259a8bfb4528d3",
+            "2ada786c3241b9ed17d013d2acc58abb59ebe95ceba59b7a4c259a8bfb4528d3",
+            "2ada786c3241b9ed17d013d2acc58abb59ebe95ceba59b7a4c259a8bfb4528d3",
+            "2ada786c3241b9ed17d013d2acc58abb59ebe95ceba59b7a4c259a8bfb4528d3",
+            "2ada786c3241b9ed17d013d2acc58abb59ebe95ceba59b7a4c259a8bfb4528d3"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 11,
+      "chosen_run_id": "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+      "chosen_variant_size": 89,
+      "k": 100,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 0.89,
+      "n_variants": 3,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "MUS -> MAD -> MMN -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2021-21019",
+        "failures": [
+          {
+            "class": "ACE"
+          },
+          {
+            "class": "RCE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "MUS",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Invalid Data",
+            "class": "MAD",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Dereference",
+            "step": 2
+          },
+          {
+            "cause": "Untrusted Pointer",
+            "class": "MMN",
+            "consequence": "Insufficient Size",
+            "is_final": false,
+            "operation": "Allocate",
+            "step": 3
+          },
+          {
+            "cause": "Insufficient Size",
+            "class": "MUS",
+            "consequence": "Buffer Overflow",
+            "is_final": true,
+            "operation": "Write",
+            "step": 4
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "e46c09315a921b2bd9524d2006b7c355ee89f27edee3b48c9404ba6e3196e125",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": true,
+          "n_fetch_failures": 3
+        },
+        "generated_at": "2026-07-08T06:30:49.234568+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "652cb5c8bc7fa05b925d6231082725c88acd8e953509d131a77691c791a95948",
+        "slot_doc_content_sha256": "afcb14423263546f04f8241cb8180da85970ff0c3e2d974ff3691b7d62900d02",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [],
+          "ok": false,
+          "warnings": [
+            "operation 'Dereference' is not a known direct predecessor of 'Allocate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "class 'MAD' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use",
+            "class 'MMN' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05",
+            "5200352c745d1fc0fb835bc436cc0131b3dcf7b5737d8e01bc4c586e7d25cc05"
+          ],
+          "size": 89
+        },
+        {
+          "run_ids": [
+            "91201e8da2a90b7cb3c6b15ec701121417047391869cafd250dbe6715836c93e",
+            "91201e8da2a90b7cb3c6b15ec701121417047391869cafd250dbe6715836c93e",
+            "91201e8da2a90b7cb3c6b15ec701121417047391869cafd250dbe6715836c93e",
+            "91201e8da2a90b7cb3c6b15ec701121417047391869cafd250dbe6715836c93e",
+            "91201e8da2a90b7cb3c6b15ec701121417047391869cafd250dbe6715836c93e",
+            "91201e8da2a90b7cb3c6b15ec701121417047391869cafd250dbe6715836c93e",
+            "91201e8da2a90b7cb3c6b15ec701121417047391869cafd250dbe6715836c93e",
+            "91201e8da2a90b7cb3c6b15ec701121417047391869cafd250dbe6715836c93e",
+            "91201e8da2a90b7cb3c6b15ec701121417047391869cafd250dbe6715836c93e",
+            "91201e8da2a90b7cb3c6b15ec701121417047391869cafd250dbe6715836c93e"
+          ],
+          "size": 10
+        },
+        {
+          "run_ids": [
+            "f9b871dd383e3db1615763dc8eaf8d4451c3581f52ddc4020b11238bd055b8d6"
+          ],
+          "size": 1
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2021-3960",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "1c38b4982b62aee32a18c5af295a49dda9eb5cb88fdcfbfcb26e9b653c3a3456",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2021-3960",
+        "failures": [
+          {
+            "class": "RCE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 1
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Invalid Data",
+            "is_final": true,
+            "operation": "Sanitize",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "1c38b4982b62aee32a18c5af295a49dda9eb5cb88fdcfbfcb26e9b653c3a3456",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "1eaae64c04d22692b7dba4224f5b564bb004d26e237ef9b4edffed9e8659d8e6",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 1
+        },
+        "generated_at": "2026-07-08T19:56:24.401358+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "986ef4a8c01d7a562b29a0dc09a79f2aaf3117be6f90e1d214b0049b15a81e71",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "is_final is true but 'Invalid Data' is not a final-error value",
+            "operation 'Validate' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'"
+          ],
+          "ok": false,
+          "warnings": []
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "1c38b4982b62aee32a18c5af295a49dda9eb5cb88fdcfbfcb26e9b653c3a3456",
+            "1c38b4982b62aee32a18c5af295a49dda9eb5cb88fdcfbfcb26e9b653c3a3456",
+            "1c38b4982b62aee32a18c5af295a49dda9eb5cb88fdcfbfcb26e9b653c3a3456",
+            "1c38b4982b62aee32a18c5af295a49dda9eb5cb88fdcfbfcb26e9b653c3a3456",
+            "1c38b4982b62aee32a18c5af295a49dda9eb5cb88fdcfbfcb26e9b653c3a3456"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 5,
+      "chosen_run_id": "909a6b3f8719c23d408e8a2e2f410b8f150ed670a801548637378228608bd60f",
+      "chosen_variant_size": 5,
+      "k": 10,
+      "kind": "chain",
+      "method": "medoid",
+      "modal_share": 0.5,
+      "n_variants": 2,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "MUS -> MUS -> MUS -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2021-3960",
+        "failures": [
+          {
+            "class": "ACE"
+          },
+          {
+            "class": "RCE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "MUS",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Erroneous Code",
+            "class": "MUS",
+            "consequence": "Corrupted Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 2
+          },
+          {
+            "cause": "Wrong Code",
+            "class": "MUS",
+            "consequence": "Distorted Value",
+            "is_final": false,
+            "operation": "Read",
+            "step": 3
+          },
+          {
+            "cause": "Mismatched Operation",
+            "class": "MUS",
+            "consequence": "Not Cleared Object",
+            "is_final": true,
+            "operation": "Clear",
+            "step": 4
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "909a6b3f8719c23d408e8a2e2f410b8f150ed670a801548637378228608bd60f",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "1eaae64c04d22692b7dba4224f5b564bb004d26e237ef9b4edffed9e8659d8e6",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": true,
+          "n_fetch_failures": 1
+        },
+        "generated_at": "2026-07-08T19:55:18.422314+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "d8a24f55f434ee5842549b67101450394c96757d8cd55c06877b0f684014bbf6",
+        "slot_doc_content_sha256": "f6ad04f21c1c684206f5148325f20c5b91de63797a304b047ac7d43c9d84fa53",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [],
+          "ok": false,
+          "warnings": []
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "909a6b3f8719c23d408e8a2e2f410b8f150ed670a801548637378228608bd60f",
+            "909a6b3f8719c23d408e8a2e2f410b8f150ed670a801548637378228608bd60f",
+            "909a6b3f8719c23d408e8a2e2f410b8f150ed670a801548637378228608bd60f",
+            "909a6b3f8719c23d408e8a2e2f410b8f150ed670a801548637378228608bd60f",
+            "909a6b3f8719c23d408e8a2e2f410b8f150ed670a801548637378228608bd60f"
+          ],
+          "size": 5
+        },
+        {
+          "run_ids": [
+            "ef16814078056d7ba446cfd8b33bfc0f404f8dcec20946817b3778fc4c509eec",
+            "ef16814078056d7ba446cfd8b33bfc0f404f8dcec20946817b3778fc4c509eec",
+            "ef16814078056d7ba446cfd8b33bfc0f404f8dcec20946817b3778fc4c509eec",
+            "ef16814078056d7ba446cfd8b33bfc0f404f8dcec20946817b3778fc4c509eec",
+            "ef16814078056d7ba446cfd8b33bfc0f404f8dcec20946817b3778fc4c509eec"
+          ],
+          "size": 5
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2022-0817",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "66a3666ace63e2928aed5b19e1d3a3d0d23eeeb128c5ccf98b7f62f0bc92ab8e",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM -> TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2022-0817",
+        "failures": [
+          {
+            "class": "TPR"
+          },
+          {
+            "class": "TPR"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 1
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 2
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 3
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": true,
+            "operation": "Validate",
+            "step": 4
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "66a3666ace63e2928aed5b19e1d3a3d0d23eeeb128c5ccf98b7f62f0bc92ab8e",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "fc575df03157e7ab62198047cdddfe02eed9f3a33fc0bb666aa4672b3e99f0c0",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 1
+        },
+        "generated_at": "2026-07-08T19:56:39.138279+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "e9c0d5f782e41ca911e632446c0cc6b723871007447c2511d5d8553d0ce0c43d",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "is_final is true but 'Untrusted Pointer' is not a final-error value",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Validate' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Validate' fixes class 'DVL', but the weakness is labeled 'TCM'"
+          ],
+          "ok": false,
+          "warnings": [
+            "operation 'Sanitize' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Sanitize' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "66a3666ace63e2928aed5b19e1d3a3d0d23eeeb128c5ccf98b7f62f0bc92ab8e",
+            "66a3666ace63e2928aed5b19e1d3a3d0d23eeeb128c5ccf98b7f62f0bc92ab8e",
+            "66a3666ace63e2928aed5b19e1d3a3d0d23eeeb128c5ccf98b7f62f0bc92ab8e",
+            "66a3666ace63e2928aed5b19e1d3a3d0d23eeeb128c5ccf98b7f62f0bc92ab8e",
+            "66a3666ace63e2928aed5b19e1d3a3d0d23eeeb128c5ccf98b7f62f0bc92ab8e"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 1,
+      "chosen_run_id": "b2b410ca5dc55b2c5a0ec5b49058cefa5ed6da0418e76c19f44271684e78c33b",
+      "chosen_variant_size": 4,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 0.8,
+      "n_variants": 2,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "MUS -> MUS -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2022-0817",
+        "failures": [
+          {
+            "class": "IEX"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "MUS",
+            "consequence": "Uninitialized Object",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Erroneous Code",
+            "class": "MUS",
+            "consequence": "Corrupted Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 2
+          },
+          {
+            "cause": "Wrong Code",
+            "class": "MUS",
+            "consequence": "Query Injection",
+            "is_final": true,
+            "operation": "Read",
+            "step": 3
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "b2b410ca5dc55b2c5a0ec5b49058cefa5ed6da0418e76c19f44271684e78c33b",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "8f5cb83ae801827662fef3ec632554cdad350cecf7ef4fcd4e056c1bb10a61d7",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": true,
+          "n_fetch_failures": 1
+        },
+        "generated_at": "2026-07-08T19:55:44.469298+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "de5b062ee57c513d4410150a825490dffdfa02641a436d445d32631368daceca",
+        "slot_doc_content_sha256": "64d1fc72f658ee61a5cadaebfd51cdf5957008798e632dd2b604f90a68bc7fb1",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Uninitialized Object' is a final error but is_final is false"
+          ],
+          "ok": false,
+          "warnings": []
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "b2b410ca5dc55b2c5a0ec5b49058cefa5ed6da0418e76c19f44271684e78c33b",
+            "b2b410ca5dc55b2c5a0ec5b49058cefa5ed6da0418e76c19f44271684e78c33b",
+            "b2b410ca5dc55b2c5a0ec5b49058cefa5ed6da0418e76c19f44271684e78c33b",
+            "b2b410ca5dc55b2c5a0ec5b49058cefa5ed6da0418e76c19f44271684e78c33b"
+          ],
+          "size": 4
+        },
+        {
+          "run_ids": [
+            "987350740f65e2b7d48c75ea052a7979cfa2242eede31cef60b1a19615b34fac"
+          ],
+          "size": 1
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2022-23530",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "d76a5cc4d23a4c2d1632689b3d36c911e21bc7f50e4e72733b8bf1e35749033e",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2022-23530",
+        "failures": [
+          {
+            "class": "TPR"
+          },
+          {
+            "class": "TPR"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer Dereference",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 1
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer Dereference",
+            "is_final": true,
+            "operation": "Validate",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "d76a5cc4d23a4c2d1632689b3d36c911e21bc7f50e4e72733b8bf1e35749033e",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "patch_diff",
+            "references",
+            "references_tagged",
+            "source_file"
+          ],
+          "evidence_sha256": "0e15d0709cd9c3f7f664778a9f3ec6cb1c8f8c8ee4a65fcd552d9b82c8423239",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 1
+        },
+        "generated_at": "2026-07-08T19:57:04.255864+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "81b7110434aff24778c67c05e90686f5819803ee77d2e6fa9870aff0b7e32022",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Untrusted Pointer Dereference' is a final error but is_final is false",
+            "operation 'Validate' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Validate' fixes class 'DVL', but the weakness is labeled 'TCM'"
+          ],
+          "ok": false,
+          "warnings": [
+            "operation 'Validate' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "d76a5cc4d23a4c2d1632689b3d36c911e21bc7f50e4e72733b8bf1e35749033e",
+            "d76a5cc4d23a4c2d1632689b3d36c911e21bc7f50e4e72733b8bf1e35749033e",
+            "d76a5cc4d23a4c2d1632689b3d36c911e21bc7f50e4e72733b8bf1e35749033e",
+            "d76a5cc4d23a4c2d1632689b3d36c911e21bc7f50e4e72733b8bf1e35749033e",
+            "d76a5cc4d23a4c2d1632689b3d36c911e21bc7f50e4e72733b8bf1e35749033e"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "a0bbee7373989804ff5cb4816e8a55fbc09f7ba78740e998561dab89082095cc",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "MUS -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2022-23530",
+        "failures": [
+          {
+            "class": "ACE"
+          },
+          {
+            "class": "DOS"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "MUS",
+            "consequence": "Uninitialized Object",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Untrusted Pointer",
+            "class": "MUS",
+            "consequence": "Buffer Overflow",
+            "is_final": true,
+            "operation": "Write",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "a0bbee7373989804ff5cb4816e8a55fbc09f7ba78740e998561dab89082095cc",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "patch_diff",
+            "references",
+            "references_tagged",
+            "source_file"
+          ],
+          "evidence_sha256": "0e15d0709cd9c3f7f664778a9f3ec6cb1c8f8c8ee4a65fcd552d9b82c8423239",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 1
+        },
+        "generated_at": "2026-07-08T19:55:58.341357+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "5d3905d6c40fa23639d6af60a1348eba2ad6412677ffd8d4e99e54e2c1a5adc6",
+        "slot_doc_content_sha256": "b7a56389b059320ac96008fbdc229d3d19ea2cdbb40fd12dda9963515dc46ee7",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Uninitialized Object' is a final error but is_final is false"
+          ],
+          "ok": false,
+          "warnings": []
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "a0bbee7373989804ff5cb4816e8a55fbc09f7ba78740e998561dab89082095cc",
+            "a0bbee7373989804ff5cb4816e8a55fbc09f7ba78740e998561dab89082095cc",
+            "a0bbee7373989804ff5cb4816e8a55fbc09f7ba78740e998561dab89082095cc",
+            "a0bbee7373989804ff5cb4816e8a55fbc09f7ba78740e998561dab89082095cc",
+            "a0bbee7373989804ff5cb4816e8a55fbc09f7ba78740e998561dab89082095cc"
+          ],
+          "size": 5
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2023-25657",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "6081423424bd878b5542038367f77b60b158b00b54de1ecb742e554f3146afb3",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2023-25657",
+        "failures": [
+          {
+            "class": "RCE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Uninitialized Object",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Invalid Data",
+            "is_final": true,
+            "operation": "Validate",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "6081423424bd878b5542038367f77b60b158b00b54de1ecb742e554f3146afb3",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "patch_diff",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "b4a2fca07a27d295253fa0f9835fc8a62c8117da5e0cff0ae5a9398258107be8",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 2
+        },
+        "generated_at": "2026-07-08T19:57:20.722968+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "a86b2bbca8edc30bd1c67660aa39b8374e26698a1adb7c7760b6050c1a9adea7",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Uninitialized Object' is a final error but is_final is false",
+            "is_final is true but 'Invalid Data' is not a final-error value",
+            "operation 'Initialize Object' fixes class 'MUS', but the weakness is labeled 'TCM'",
+            "operation 'Validate' fixes class 'DVL', but the weakness is labeled 'TCM'"
+          ],
+          "ok": false,
+          "warnings": [
+            "operation 'Initialize Object' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "6081423424bd878b5542038367f77b60b158b00b54de1ecb742e554f3146afb3",
+            "6081423424bd878b5542038367f77b60b158b00b54de1ecb742e554f3146afb3",
+            "6081423424bd878b5542038367f77b60b158b00b54de1ecb742e554f3146afb3",
+            "6081423424bd878b5542038367f77b60b158b00b54de1ecb742e554f3146afb3",
+            "6081423424bd878b5542038367f77b60b158b00b54de1ecb742e554f3146afb3"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "9550b50c39769c627c70742ce1269f3836750a0bf88e53a592ef94a79c06154c",
+      "chosen_variant_size": 3,
+      "k": 3,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2023-25657",
+        "failures": [
+          {
+            "class": "RCE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "MUS",
+            "consequence": "Uninitialized Object",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Erroneous Code",
+            "class": "MUS",
+            "consequence": "Tampered Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 2
+          },
+          {
+            "cause": "Wrong Code",
+            "class": "MUS",
+            "consequence": "Distorted Value",
+            "is_final": false,
+            "operation": "Read",
+            "step": 3
+          },
+          {
+            "cause": "Mismatched Operation",
+            "class": "MUS",
+            "consequence": "Not Cleared Object",
+            "is_final": false,
+            "operation": "Clear",
+            "step": 4
+          },
+          {
+            "cause": "Under-Restrictive Policy",
+            "class": "MUS",
+            "consequence": "Uninitialized Object",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 5
+          },
+          {
+            "cause": "Over-Restrictive Policy",
+            "class": "MUS",
+            "consequence": "Tampered Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 6
+          },
+          {
+            "cause": "Missing Modifier",
+            "class": "MUS",
+            "consequence": "Distorted Value",
+            "is_final": false,
+            "operation": "Read",
+            "step": 7
+          },
+          {
+            "cause": "Wrong Modifier",
+            "class": "MUS",
+            "consequence": "Not Cleared Object",
+            "is_final": false,
+            "operation": "Clear",
+            "step": 8
+          },
+          {
+            "cause": "Anonymous Scope",
+            "class": "MUS",
+            "consequence": "Uninitialized Object",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 9
+          },
+          {
+            "cause": "Wrong Scope",
+            "class": "MUS",
+            "consequence": "Tampered Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 10
+          },
+          {
+            "cause": "Missing Qualifier",
+            "class": "MUS",
+            "consequence": "Distorted Value",
+            "is_final": false,
+            "operation": "Read",
+            "step": 11
+          },
+          {
+            "cause": "Wrong Qualifier",
+            "class": "MUS",
+            "consequence": "Not Cleared Object",
+            "is_final": true,
+            "operation": "Clear",
+            "step": 12
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "9550b50c39769c627c70742ce1269f3836750a0bf88e53a592ef94a79c06154c",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "patch_diff",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "b4a2fca07a27d295253fa0f9835fc8a62c8117da5e0cff0ae5a9398258107be8",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 2
+        },
+        "generated_at": "2026-07-08T19:56:13.279650+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "4f5c116343240415399821cf35ecc44fe6b552185377e966a3de720e41f4d37e",
+        "slot_doc_content_sha256": "a737b86b2cedf8d83fc4975ae321fe7cdb74fd37c6a8613796537356ffbde728",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Uninitialized Object' is a final error but is_final is false",
+            "consequence 'Not Cleared Object' is a final error but is_final is false",
+            "consequence 'Uninitialized Object' is a final error but is_final is false",
+            "consequence 'Not Cleared Object' is a final error but is_final is false",
+            "consequence 'Uninitialized Object' is a final error but is_final is false"
+          ],
+          "ok": false,
+          "warnings": [
+            "operation 'Clear' is not a known direct predecessor of 'Initialize Object' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Clear' is not a known direct predecessor of 'Initialize Object' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "9550b50c39769c627c70742ce1269f3836750a0bf88e53a592ef94a79c06154c",
+            "9550b50c39769c627c70742ce1269f3836750a0bf88e53a592ef94a79c06154c",
+            "9550b50c39769c627c70742ce1269f3836750a0bf88e53a592ef94a79c06154c"
+          ],
+          "size": 3
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2023-40699",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "322369de4a2089783d90bf833a752d8ce6c0678c24a6322c3dbe34d06d16191c",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2023-40699",
+        "failures": [
+          {
+            "class": "DOS"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 1
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 2
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Invalid Data",
+            "is_final": true,
+            "operation": "Validate",
+            "step": 3
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "322369de4a2089783d90bf833a752d8ce6c0678c24a6322c3dbe34d06d16191c",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "4e422a2e74308de2ecd152a806932cae050d7045dc17dbc20cbcba2c4a2e5c4d",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 2
+        },
+        "generated_at": "2026-07-08T19:57:38.261412+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "f323b1c7c2d5e61848c1b630a68a71b1594c37ba1cc64a70ba44e4eace9ad691",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "is_final is true but 'Invalid Data' is not a final-error value",
+            "operation 'Validate' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Validate' fixes class 'DVL', but the weakness is labeled 'TCM'"
+          ],
+          "ok": false,
+          "warnings": [
+            "operation 'Sanitize' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "322369de4a2089783d90bf833a752d8ce6c0678c24a6322c3dbe34d06d16191c",
+            "322369de4a2089783d90bf833a752d8ce6c0678c24a6322c3dbe34d06d16191c",
+            "322369de4a2089783d90bf833a752d8ce6c0678c24a6322c3dbe34d06d16191c",
+            "322369de4a2089783d90bf833a752d8ce6c0678c24a6322c3dbe34d06d16191c",
+            "322369de4a2089783d90bf833a752d8ce6c0678c24a6322c3dbe34d06d16191c"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "c97141ae25c072b2236b3f53a89a208f856adc86bda2d16d0c612c88f30cac00",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "DVL -> MAD",
+        "coerce_notes": [],
+        "cve": "CVE-2023-40699",
+        "failures": [
+          {
+            "class": "DOS"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "DVL",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 1
+          },
+          {
+            "cause": "Erroneous Code",
+            "class": "MAD",
+            "consequence": "NULL Pointer",
+            "is_final": true,
+            "operation": "Dereference",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "c97141ae25c072b2236b3f53a89a208f856adc86bda2d16d0c612c88f30cac00",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "4e422a2e74308de2ecd152a806932cae050d7045dc17dbc20cbcba2c4a2e5c4d",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 2
+        },
+        "generated_at": "2026-07-08T20:00:52.488931+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "319ed82d27155bae34f63e199570d75f7b7c25d353726c906acb4b2fdba0e785",
+        "slot_doc_content_sha256": "06c7ec9c88d765312029a40495fa3e5076b336105e0a5e69bc0f21a5fe007b30",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "is_final is true but 'NULL Pointer' is not a final-error value"
+          ],
+          "ok": false,
+          "warnings": [
+            "operation 'Validate' is not a known direct predecessor of 'Dereference' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "class 'MAD' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "c97141ae25c072b2236b3f53a89a208f856adc86bda2d16d0c612c88f30cac00",
+            "c97141ae25c072b2236b3f53a89a208f856adc86bda2d16d0c612c88f30cac00",
+            "c97141ae25c072b2236b3f53a89a208f856adc86bda2d16d0c612c88f30cac00",
+            "c97141ae25c072b2236b3f53a89a208f856adc86bda2d16d0c612c88f30cac00",
+            "c97141ae25c072b2236b3f53a89a208f856adc86bda2d16d0c612c88f30cac00"
+          ],
+          "size": 5
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2023-4849",
+    "evidence_pin": {
+      "chosen_index": 1,
+      "chosen_run_id": "228cc40f788184c711089549d2c1c66bb94a79bc1c078bcb2369d832f8632bd7",
+      "chosen_variant_size": 4,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 0.8,
+      "n_variants": 2,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "DCL -> DCL",
+        "coerce_notes": [],
+        "cve": "CVE-2023-4849",
+        "failures": [
+          {
+            "class": "DOS"
+          },
+          {
+            "class": "RCE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Untrusted Pointer",
+            "class": "DCL",
+            "consequence": "Memory Leak",
+            "is_final": false,
+            "operation": "Dereference",
+            "step": 1
+          },
+          {
+            "cause": "Untrusted Pointer",
+            "class": "DCL",
+            "consequence": "Memory Leak",
+            "is_final": true,
+            "operation": "Dereference",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "228cc40f788184c711089549d2c1c66bb94a79bc1c078bcb2369d832f8632bd7",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "0c0020785226b76d2580e360d4ac994307f1c2f9a3c1d433f8ce4946b48c6c2e",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": true,
+          "n_fetch_failures": 6
+        },
+        "generated_at": "2026-07-08T19:58:02.284309+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "e61fa004a0047aa7401ffe971bcbf35f2d4103c44992824734b7107fbcb6ca8d",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Memory Leak' is a final error but is_final is false",
+            "operation 'Dereference' fixes class 'MAD', but the weakness is labeled 'DCL'",
+            "operation 'Dereference' fixes class 'MAD', but the weakness is labeled 'DCL'"
+          ],
+          "ok": false,
+          "warnings": [
+            "root cause 'Untrusted Pointer' is a fault, not a bug; valid only for a hardware-defect-induced root",
+            "operation 'Dereference' is not a known direct predecessor of 'Dereference' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "class 'DCL' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use",
+            "class 'DCL' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "228cc40f788184c711089549d2c1c66bb94a79bc1c078bcb2369d832f8632bd7",
+            "228cc40f788184c711089549d2c1c66bb94a79bc1c078bcb2369d832f8632bd7",
+            "228cc40f788184c711089549d2c1c66bb94a79bc1c078bcb2369d832f8632bd7",
+            "228cc40f788184c711089549d2c1c66bb94a79bc1c078bcb2369d832f8632bd7"
+          ],
+          "size": 4
+        },
+        {
+          "run_ids": [
+            "445754d4eaad1e41368480e99892d3c3897f0aaf673aaf4010f96da23069f5ef"
+          ],
+          "size": 1
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 1,
+      "chosen_run_id": "2207a991ef53a834a380063c664b66acd6a8325c79da612672443ba53391bee9",
+      "chosen_variant_size": 4,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 0.8,
+      "n_variants": 2,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "MUS -> MAD -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2023-4849",
+        "failures": [
+          {
+            "class": "IEX"
+          },
+          {
+            "class": "ACE"
+          },
+          {
+            "class": "RCE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "MUS",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Erroneous Code",
+            "class": "MAD",
+            "consequence": "Corrupted Data",
+            "is_final": false,
+            "operation": "Dereference",
+            "step": 2
+          },
+          {
+            "cause": "Wrong Code",
+            "class": "MUS",
+            "consequence": "Query Injection",
+            "is_final": true,
+            "operation": "Write",
+            "step": 3
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "2207a991ef53a834a380063c664b66acd6a8325c79da612672443ba53391bee9",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "0c0020785226b76d2580e360d4ac994307f1c2f9a3c1d433f8ce4946b48c6c2e",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": true,
+          "n_fetch_failures": 6
+        },
+        "generated_at": "2026-07-08T20:01:10.344314+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "bd57037f6bcb498da2f15575cf458bfa34ff020ff8765fe9cc61f7635e44bfb2",
+        "slot_doc_content_sha256": "2e5719de9448b74e65db7998ce19cee4dbe8f4fc9407dd486b47d7beffe80066",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [],
+          "ok": false,
+          "warnings": [
+            "class 'MAD' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "2207a991ef53a834a380063c664b66acd6a8325c79da612672443ba53391bee9",
+            "2207a991ef53a834a380063c664b66acd6a8325c79da612672443ba53391bee9",
+            "2207a991ef53a834a380063c664b66acd6a8325c79da612672443ba53391bee9",
+            "2207a991ef53a834a380063c664b66acd6a8325c79da612672443ba53391bee9"
+          ],
+          "size": 4
+        },
+        {
+          "run_ids": [
+            "fd2279d11cfdaba7c9751b402d4a10ccc9362d294bf35f95dacd3643bed8bc38"
+          ],
+          "size": 1
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2023-5023",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "df9899d66d139044278a6dae8dcfc0257dccd1df68882e067199cd67cb168a94",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2023-5023",
+        "failures": [
+          {
+            "class": "TPR"
+          },
+          {
+            "class": "TPR"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Untrusted Pointer",
+            "class": "TCM",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Read",
+            "step": 1
+          },
+          {
+            "cause": "Invalid Data",
+            "class": "TCM",
+            "consequence": "Invalid Data",
+            "is_final": true,
+            "operation": "Write",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "df9899d66d139044278a6dae8dcfc0257dccd1df68882e067199cd67cb168a94",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged",
+            "source_file"
+          ],
+          "evidence_sha256": "fa75090c92bd7da52fa266ff91996eb84988e2588eb1fc023e63c8a5e951a9fb",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 5
+        },
+        "generated_at": "2026-07-08T19:58:15.337875+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "4dc4517eb54eebebac023c2e0a2b3139d34e776ca0100b8f6bd9ea28f3d9c2a7",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "is_final is true but 'Invalid Data' is not a final-error value",
+            "operation 'Read' fixes class 'MUS', but the weakness is labeled 'TCM'",
+            "operation 'Write' fixes class 'MUS', but the weakness is labeled 'TCM'"
+          ],
+          "ok": false,
+          "warnings": [
+            "root cause 'Untrusted Pointer' is a fault, not a bug; valid only for a hardware-defect-induced root"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "df9899d66d139044278a6dae8dcfc0257dccd1df68882e067199cd67cb168a94",
+            "df9899d66d139044278a6dae8dcfc0257dccd1df68882e067199cd67cb168a94",
+            "df9899d66d139044278a6dae8dcfc0257dccd1df68882e067199cd67cb168a94",
+            "df9899d66d139044278a6dae8dcfc0257dccd1df68882e067199cd67cb168a94",
+            "df9899d66d139044278a6dae8dcfc0257dccd1df68882e067199cd67cb168a94"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+      "chosen_variant_size": 100,
+      "k": 100,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "MUS -> MAD -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2023-5023",
+        "failures": [
+          {
+            "class": "ACE"
+          },
+          {
+            "class": "DOS"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "MUS",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Untrusted Pointer",
+            "class": "MAD",
+            "consequence": "Corrupted Data",
+            "is_final": false,
+            "operation": "Dereference",
+            "step": 2
+          },
+          {
+            "cause": "Corrupted Data",
+            "class": "MUS",
+            "consequence": "Object Corruption",
+            "is_final": true,
+            "operation": "Write",
+            "step": 3
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged",
+            "source_file"
+          ],
+          "evidence_sha256": "fa75090c92bd7da52fa266ff91996eb84988e2588eb1fc023e63c8a5e951a9fb",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 5
+        },
+        "generated_at": "2026-07-08T06:36:53.719404+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "e905898f5c2fec1ad18306278dbc3a748277b18a8389da1083bab26c3ef7d728",
+        "slot_doc_content_sha256": "1d7418ed8776b23b0b45c2f9b70427b3580d5c5cfd2bf7e344ffba3271be5f88",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [],
+          "ok": false,
+          "warnings": [
+            "class 'MAD' detail values are paper-sourced; confirm cause/consequence against the live BF class page before final use"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90",
+            "2ff235779d44073cf419ac030777555cd5b88e786297f59d0cead40c474efc90"
+          ],
+          "size": 100
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2023-51506",
+    "evidence_pin": {
+      "chosen_index": 1,
+      "chosen_run_id": "85777eb4818d4716cf15ffd0e28db7d587cca0d3df8aa5ac2ca9da78d6b80ac2",
+      "chosen_variant_size": 4,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 0.8,
+      "n_variants": 2,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2023-51506",
+        "failures": [
+          {
+            "class": "TPR"
+          },
+          {
+            "class": "TPR"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 1
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 2
+          },
+          {
+            "cause": "Missing Code",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": true,
+            "operation": "Sanitize",
+            "step": 3
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "85777eb4818d4716cf15ffd0e28db7d587cca0d3df8aa5ac2ca9da78d6b80ac2",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "72f7f36685215bcd02836b33bbe9171806392a1babf2176996d22fb2b97a20cf",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": true,
+          "n_fetch_failures": 1
+        },
+        "generated_at": "2026-07-08T19:58:34.611833+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "bef654ddf91e007d31e805383b9c4fb5b99188964f435b232e3590bf39f89585",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "is_final is true but 'Untrusted Pointer' is not a final-error value",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Validate' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'"
+          ],
+          "ok": false,
+          "warnings": [
+            "operation 'Sanitize' is not a known direct predecessor of 'Validate' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "85777eb4818d4716cf15ffd0e28db7d587cca0d3df8aa5ac2ca9da78d6b80ac2",
+            "85777eb4818d4716cf15ffd0e28db7d587cca0d3df8aa5ac2ca9da78d6b80ac2",
+            "85777eb4818d4716cf15ffd0e28db7d587cca0d3df8aa5ac2ca9da78d6b80ac2",
+            "85777eb4818d4716cf15ffd0e28db7d587cca0d3df8aa5ac2ca9da78d6b80ac2"
+          ],
+          "size": 4
+        },
+        {
+          "run_ids": [
+            "afc72ccfd810e5657ff5d49840133366ed8db62e040840932be863fd96084180"
+          ],
+          "size": 1
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 1,
+      "chosen_run_id": "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+      "chosen_variant_size": 99,
+      "k": 100,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 0.99,
+      "n_variants": 2,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "DVL -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2023-51506",
+        "failures": [
+          {
+            "class": "IEX"
+          },
+          {
+            "class": "ACE"
+          },
+          {
+            "class": "RCE"
+          },
+          {
+            "class": "DOS"
+          },
+          {
+            "class": "TPR"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "DVL",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Validate",
+            "step": 1
+          },
+          {
+            "cause": "Erroneous Code",
+            "class": "MUS",
+            "consequence": "Corrupted Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 2
+          },
+          {
+            "cause": "Wrong Code",
+            "class": "MUS",
+            "consequence": "Distorted Value",
+            "is_final": false,
+            "operation": "Read",
+            "step": 3
+          },
+          {
+            "cause": "Mismatched Operation",
+            "class": "MUS",
+            "consequence": "Not Cleared Object",
+            "is_final": false,
+            "operation": "Clear",
+            "step": 4
+          },
+          {
+            "cause": "Under-Restrictive Policy",
+            "class": "MUS",
+            "consequence": "Uninitialized Object",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 5
+          },
+          {
+            "cause": "Over-Restrictive Policy",
+            "class": "MUS",
+            "consequence": "Truncated Value",
+            "is_final": false,
+            "operation": "Write",
+            "step": 6
+          },
+          {
+            "cause": "Missing Modifier",
+            "class": "MUS",
+            "consequence": "Inconsistent Value",
+            "is_final": false,
+            "operation": "Read",
+            "step": 7
+          },
+          {
+            "cause": "Wrong Modifier",
+            "class": "MUS",
+            "consequence": "Tampered Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 8
+          },
+          {
+            "cause": "Anonymous Scope",
+            "class": "MUS",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Read",
+            "step": 9
+          },
+          {
+            "cause": "Wrong Scope",
+            "class": "MUS",
+            "consequence": "Corrupted Policy Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 10
+          },
+          {
+            "cause": "Missing Qualifier",
+            "class": "MUS",
+            "consequence": "Insufficient Size",
+            "is_final": false,
+            "operation": "Read",
+            "step": 11
+          },
+          {
+            "cause": "Wrong Qualifier",
+            "class": "MUS",
+            "consequence": "Buffer Overflow",
+            "is_final": true,
+            "operation": "Write",
+            "step": 12
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "a71283a028e186bad51276dd74a3a2108cf157bf21a4ef31172f579f6a676e4d",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": true,
+          "n_fetch_failures": 1
+        },
+        "generated_at": "2026-07-08T06:43:18.741580+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "0ac711de217cd4b3d01a0a14667aba4f4f3948f22717235d6f6fb6bb6f5db6ce",
+        "slot_doc_content_sha256": "3421baa779edfa4fdbd68ffbfcc74c467e2e294bdc778574a7eee78d64e8c52d",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Not Cleared Object' is a final error but is_final is false",
+            "consequence 'Uninitialized Object' is a final error but is_final is false"
+          ],
+          "ok": false,
+          "warnings": [
+            "operation 'Clear' is not a known direct predecessor of 'Initialize Object' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8",
+            "43ae97aa5c2dd2c0d36816213ebbd6b48383c6eff24f9ef80ff985f522b4e3b8"
+          ],
+          "size": 99
+        },
+        {
+          "run_ids": [
+            "b67c3b23f4cfb1780a9132d81b9a7e564effdf9319e54824c1f7e20ad3a97cc0"
+          ],
+          "size": 1
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2023-6526",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "a62cf1c9bdbf3d0b2eaa90299dd0a5357e799bd16fb268035a7271a249937954",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2023-6526",
+        "failures": [
+          {
+            "class": "TPR"
+          },
+          {
+            "class": "TPR"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Insufficient Size",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 1
+          },
+          {
+            "cause": "Insufficient Size",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": true,
+            "operation": "Sanitize",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "a62cf1c9bdbf3d0b2eaa90299dd0a5357e799bd16fb268035a7271a249937954",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "c979851fd856ac60e3b232a214b24c2274e85c4f6d306c53398d4309729bf167",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 5
+        },
+        "generated_at": "2026-07-08T19:58:51.066502+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "dc5927c99a4f1888457e1a834540a56cd5ddae56eb6205ccacc6e20c2b6cd729",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "is_final is true but 'Untrusted Pointer' is not a final-error value",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "error 'Untrusted Pointer' is a Address fault but next cause 'Insufficient Size' is a Size fault; types must match"
+          ],
+          "ok": false,
+          "warnings": [
+            "root cause 'Insufficient Size' is a fault, not a bug; valid only for a hardware-defect-induced root",
+            "operation 'Sanitize' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "a62cf1c9bdbf3d0b2eaa90299dd0a5357e799bd16fb268035a7271a249937954",
+            "a62cf1c9bdbf3d0b2eaa90299dd0a5357e799bd16fb268035a7271a249937954",
+            "a62cf1c9bdbf3d0b2eaa90299dd0a5357e799bd16fb268035a7271a249937954",
+            "a62cf1c9bdbf3d0b2eaa90299dd0a5357e799bd16fb268035a7271a249937954",
+            "a62cf1c9bdbf3d0b2eaa90299dd0a5357e799bd16fb268035a7271a249937954"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+      "chosen_variant_size": 100,
+      "k": 100,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "MUS -> MUS -> MUS -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2023-6526",
+        "failures": [
+          {
+            "class": "ACE"
+          },
+          {
+            "class": "RCE"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "MUS",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Invalid Data",
+            "class": "MUS",
+            "consequence": "Tampered Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 2
+          },
+          {
+            "cause": "Tampered Data",
+            "class": "MUS",
+            "consequence": "Corrupted Data",
+            "is_final": false,
+            "operation": "Read",
+            "step": 3
+          },
+          {
+            "cause": "Corrupted Data",
+            "class": "MUS",
+            "consequence": "Object Corruption",
+            "is_final": true,
+            "operation": "Write",
+            "step": 4
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_text",
+            "affected_products",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "c979851fd856ac60e3b232a214b24c2274e85c4f6d306c53398d4309729bf167",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 5
+        },
+        "generated_at": "2026-07-08T07:02:02.778005+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "5ccf4e7a78742ab95826bbf9609b6eda1e2ca3a6b0f19139f6328d4c59ec9b58",
+        "slot_doc_content_sha256": "f448aa480040450ad3100b799a4a0d224cd818934bb50a4b8d4d8aa0114a561b",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [],
+          "ok": false,
+          "warnings": []
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d",
+            "be34fc6fe6ff02f1a815ea9694903eb12eefa45349075323168a0c3f48b5722d"
+          ],
+          "size": 100
+        }
+      ]
+    }
+  },
+  {
+    "cve": "CVE-2024-3674",
+    "evidence_pin": {
+      "chosen_index": 0,
+      "chosen_run_id": "1820a921fdbe06fffff9a7f80c0c715cf0c1cbe2487fb869ec0e78fbfeb247d3",
+      "chosen_variant_size": 5,
+      "k": 5,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 1.0,
+      "n_variants": 1,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "TCM -> TCM",
+        "coerce_notes": [],
+        "cve": "CVE-2024-3674",
+        "failures": [
+          {
+            "class": "TPR"
+          },
+          {
+            "class": "TPR"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Insufficient Size",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": false,
+            "operation": "Sanitize",
+            "step": 1
+          },
+          {
+            "cause": "Insufficient Size",
+            "class": "TCM",
+            "consequence": "Untrusted Pointer",
+            "is_final": true,
+            "operation": "Sanitize",
+            "step": 2
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "1820a921fdbe06fffff9a7f80c0c715cf0c1cbe2487fb869ec0e78fbfeb247d3",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "ab6730b589f26719759dca1c945ee8850600199b38fc07b1e93bdcb87f816bf8",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": false,
+          "n_fetch_failures": 3
+        },
+        "generated_at": "2026-07-08T20:29:53.902964+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "path": "evidence",
+        "prompt_sha256": "0e633f11c97c775cf51ffc7db744b9be011097ffd06dfac99bcae0fa1e383518",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "is_final is true but 'Untrusted Pointer' is not a final-error value",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "operation 'Sanitize' fixes class 'DVL', but the weakness is labeled 'TCM'",
+            "error 'Untrusted Pointer' is a Address fault but next cause 'Insufficient Size' is a Size fault; types must match"
+          ],
+          "ok": false,
+          "warnings": [
+            "root cause 'Insufficient Size' is a fault, not a bug; valid only for a hardware-defect-induced root",
+            "operation 'Sanitize' is not a known direct predecessor of 'Sanitize' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "1820a921fdbe06fffff9a7f80c0c715cf0c1cbe2487fb869ec0e78fbfeb247d3",
+            "1820a921fdbe06fffff9a7f80c0c715cf0c1cbe2487fb869ec0e78fbfeb247d3",
+            "1820a921fdbe06fffff9a7f80c0c715cf0c1cbe2487fb869ec0e78fbfeb247d3",
+            "1820a921fdbe06fffff9a7f80c0c715cf0c1cbe2487fb869ec0e78fbfeb247d3",
+            "1820a921fdbe06fffff9a7f80c0c715cf0c1cbe2487fb869ec0e78fbfeb247d3"
+          ],
+          "size": 5
+        }
+      ]
+    },
+    "slots_pin": {
+      "chosen_index": 1,
+      "chosen_run_id": "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+      "chosen_variant_size": 24,
+      "k": 25,
+      "kind": "chain",
+      "method": "mode",
+      "modal_share": 0.96,
+      "n_variants": 2,
+      "pinned_chain": {
+        "_source": "model: gemma_4_31b (vLLM /v1/completions)",
+        "chain_order": "MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS -> MUS",
+        "coerce_notes": [],
+        "cve": "CVE-2024-3674",
+        "failures": [
+          {
+            "class": "IEX"
+          },
+          {
+            "class": "ACE"
+          },
+          {
+            "class": "RCE"
+          },
+          {
+            "class": "DOS"
+          },
+          {
+            "class": "TPR"
+          }
+        ],
+        "parse_problems": [],
+        "weaknesses": [
+          {
+            "cause": "Missing Code",
+            "class": "MUS",
+            "consequence": "Invalid Data",
+            "is_final": false,
+            "operation": "Initialize Object",
+            "step": 1
+          },
+          {
+            "cause": "Erroneous Code",
+            "class": "MUS",
+            "consequence": "Tampered Data",
+            "is_final": false,
+            "operation": "Write",
+            "step": 2
+          },
+          {
+            "cause": "Wrong Code",
+            "class": "MUS",
+            "consequence": "Corrupted Data",
+            "is_final": false,
+            "operation": "Read",
+            "step": 3
+          },
+          {
+            "cause": "Mismatched Operation",
+            "class": "MUS",
+            "consequence": "Not Cleared Object",
+            "is_final": false,
+            "operation": "Clear",
+            "step": 4
+          },
+          {
+            "cause": "Under-Restrictive Policy",
+            "class": "MUS",
+            "consequence": "Object Corruption",
+            "is_final": false,
+            "operation": "Write",
+            "step": 5
+          },
+          {
+            "cause": "Over-Restrictive Policy",
+            "class": "MUS",
+            "consequence": "Truncated Value",
+            "is_final": false,
+            "operation": "Read",
+            "step": 6
+          },
+          {
+            "cause": "Missing Modifier",
+            "class": "MUS",
+            "consequence": "Insufficient Size",
+            "is_final": false,
+            "operation": "Write",
+            "step": 7
+          },
+          {
+            "cause": "Wrong Modifier",
+            "class": "MUS",
+            "consequence": "Distorted Value",
+            "is_final": false,
+            "operation": "Read",
+            "step": 8
+          },
+          {
+            "cause": "Anonymous Scope",
+            "class": "MUS",
+            "consequence": "Forbidden Address",
+            "is_final": false,
+            "operation": "Write",
+            "step": 9
+          },
+          {
+            "cause": "Wrong Scope",
+            "class": "MUS",
+            "consequence": "Hardcoded Address",
+            "is_final": false,
+            "operation": "Read",
+            "step": 10
+          },
+          {
+            "cause": "Missing Qualifier",
+            "class": "MUS",
+            "consequence": "Incomplete Type",
+            "is_final": false,
+            "operation": "Write",
+            "step": 11
+          },
+          {
+            "cause": "Wrong Qualifier",
+            "class": "MUS",
+            "consequence": "Wrong Type",
+            "is_final": false,
+            "operation": "Read",
+            "step": 12
+          },
+          {
+            "cause": "Cast Pointer",
+            "class": "MUS",
+            "consequence": "Downcast Pointer",
+            "is_final": false,
+            "operation": "Write",
+            "step": 13
+          },
+          {
+            "cause": "Confused Subtype",
+            "class": "MUS",
+            "consequence": "Subtype Confusion",
+            "is_final": false,
+            "operation": "Read",
+            "step": 14
+          },
+          {
+            "cause": "Corrupted Data",
+            "class": "MUS",
+            "consequence": "Type Confusion",
+            "is_final": false,
+            "operation": "Write",
+            "step": 15
+          },
+          {
+            "cause": "Corrupted Policy Data",
+            "class": "MUS",
+            "consequence": "Undefined",
+            "is_final": false,
+            "operation": "Read",
+            "step": 16
+          },
+          {
+            "cause": "Dangling Pointer",
+            "class": "MUS",
+            "consequence": "Use After Deallocate",
+            "is_final": false,
+            "operation": "Write",
+            "step": 17
+          },
+          {
+            "cause": "Distorted Value",
+            "class": "MUS",
+            "consequence": "Wrap Around",
+            "is_final": false,
+            "operation": "Read",
+            "step": 18
+          },
+          {
+            "cause": "Flipped Sign",
+            "class": "MUS",
+            "consequence": "Wrong Access Function",
+            "is_final": false,
+            "operation": "Write",
+            "step": 19
+          },
+          {
+            "cause": "Forbidden Address",
+            "class": "MUS",
+            "consequence": "Wrong Access Object",
+            "is_final": false,
+            "operation": "Read",
+            "step": 20
+          },
+          {
+            "cause": "Hardcoded Address",
+            "class": "MUS",
+            "consequence": "Wrong Access Type",
+            "is_final": false,
+            "operation": "Write",
+            "step": 21
+          },
+          {
+            "cause": "Incomplete Type",
+            "class": "MUS",
+            "consequence": "Wrong Argument",
+            "is_final": false,
+            "operation": "Read",
+            "step": 22
+          },
+          {
+            "cause": "Inconsistent Value",
+            "class": "MUS",
+            "consequence": "Wrong Argument Type",
+            "is_final": false,
+            "operation": "Write",
+            "step": 23
+          },
+          {
+            "cause": "Insufficient Size",
+            "class": "MUS",
+            "consequence": "Wrong Function Resolved",
+            "is_final": false,
+            "operation": "Read",
+            "step": 24
+          },
+          {
+            "cause": "Invalid Data",
+            "class": "MUS",
+            "consequence": "Wrong Generic Function Bound",
+            "is_final": false,
+            "operation": "Write",
+            "step": 25
+          },
+          {
+            "cause": "Mismatched Argument",
+            "class": "MUS",
+            "consequence": "Wrong Generic Type",
+            "is_final": false,
+            "operation": "Read",
+            "step": 26
+          },
+          {
+            "cause": "Missing Overloaded Function",
+            "class": "MUS",
+            "consequence": "Wrong Index",
+            "is_final": false,
+            "operation": "Write",
+            "step": 27
+          },
+          {
+            "cause": "Missing Overridden Function",
+            "class": "MUS",
+            "consequence": "Wrong Object Resolved",
+            "is_final": false,
+            "operation": "Read",
+            "step": 28
+          },
+          {
+            "cause": "NULL Pointer",
+            "class": "MUS",
+            "consequence": "Wrong Object Type Resolved",
+            "is_final": false,
+            "operation": "Write",
+            "step": 29
+          },
+          {
+            "cause": "Over Range",
+            "class": "MUS",
+            "consequence": "Wrong Overloaded Function Bound",
+            "is_final": false,
+            "operation": "Read",
+            "step": 30
+          },
+          {
+            "cause": "Overbound Pointer",
+            "class": "MUS",
+            "consequence": "Wrong Overridden Function Bound",
+            "is_final": false,
+            "operation": "Write",
+            "step": 31
+          },
+          {
+            "cause": "Rounded Value",
+            "class": "MUS",
+            "consequence": "Wrong Position Pointer",
+            "is_final": false,
+            "operation": "Read",
+            "step": 32
+          },
+          {
+            "cause": "Single Owned Address",
+            "class": "MUS",
+            "consequence": "Wrong Result",
+            "is_final": false,
+            "operation": "Write",
+            "step": 33
+          },
+          {
+            "cause": "Subtype Confusion",
+            "class": "MUS",
+            "consequence": "Wrong Size",
+            "is_final": false,
+            "operation": "Read",
+            "step": 34
+          },
+          {
+            "cause": "Tampered Data",
+            "class": "MUS",
+            "consequence": "Wrong Type",
+            "is_final": false,
+            "operation": "Write",
+            "step": 35
+          },
+          {
+            "cause": "Tampered Policy Data",
+            "class": "MUS",
+            "consequence": "Wrong Type Resolved",
+            "is_final": false,
+            "operation": "Read",
+            "step": 36
+          },
+          {
+            "cause": "Truncated Value",
+            "class": "MUS",
+            "consequence": "Wrong Value",
+            "is_final": false,
+            "operation": "Write",
+            "step": 37
+          },
+          {
+            "cause": "Under Range",
+            "class": "MUS",
+            "consequence": "Buffer Over-Read",
+            "is_final": false,
+            "operation": "Read",
+            "step": 38
+          },
+          {
+            "cause": "Underbound Pointer",
+            "class": "MUS",
+            "consequence": "Buffer Overflow",
+            "is_final": false,
+            "operation": "Write",
+            "step": 39
+          },
+          {
+            "cause": "Untrusted Pointer",
+            "class": "MUS",
+            "consequence": "Buffer Under-Read",
+            "is_final": false,
+            "operation": "Read",
+            "step": 40
+          },
+          {
+            "cause": "Wild Pointer",
+            "class": "MUS",
+            "consequence": "Buffer Underflow",
+            "is_final": false,
+            "operation": "Write",
+            "step": 41
+          },
+          {
+            "cause": "Wrap Around",
+            "class": "MUS",
+            "consequence": "Command Injection",
+            "is_final": false,
+            "operation": "Read",
+            "step": 42
+          },
+          {
+            "cause": "Wrong Argument",
+            "class": "MUS",
+            "consequence": "Double Deallocate",
+            "is_final": false,
+            "operation": "Write",
+            "step": 43
+          },
+          {
+            "cause": "Wrong Argument Type",
+            "class": "MUS",
+            "consequence": "File Injection",
+            "is_final": false,
+            "operation": "Read",
+            "step": 44
+          },
+          {
+            "cause": "Wrong Function Resolved",
+            "class": "MUS",
+            "consequence": "Memory Leak",
+            "is_final": false,
+            "operation": "Write",
+            "step": 45
+          },
+          {
+            "cause": "Wrong Generic Function Bound",
+            "class": "MUS",
+            "consequence": "NULL Pointer Dereference",
+            "is_final": false,
+            "operation": "Read",
+            "step": 46
+          },
+          {
+            "cause": "Wrong Generic Type",
+            "class": "MUS",
+            "consequence": "Not Cleared Object",
+            "is_final": false,
+            "operation": "Write",
+            "step": 47
+          },
+          {
+            "cause": "Wrong Index",
+            "class": "MUS",
+            "consequence": "Not Enough Memory",
+            "is_final": false,
+            "operation": "Read",
+            "step": 48
+          },
+          {
+            "cause": "Wrong Object Resolved",
+            "class": "MUS",
+            "consequence": "Object Corruption",
+            "is_final": false,
+            "operation": "Write",
+            "step": 49
+          },
+          {
+            "cause": "Wrong Object Type Resolved",
+            "class": "MUS",
+            "consequence": "Parameter Injection",
+            "is_final": false,
+            "operation": "Read",
+            "step": 50
+          },
+          {
+            "cause": "Wrong Overloaded Function Bound",
+            "class": "MUS",
+            "consequence": "Query Injection",
+            "is_final": false,
+            "operation": "Write",
+            "step": 51
+          },
+          {
+            "cause": "Wrong Overridden Function Bound",
+            "class": "MUS",
+            "consequence": "Source Code Injection",
+            "is_final": false,
+            "operation": "Read",
+            "step": 52
+          },
+          {
+            "cause": "Wrong Position Pointer",
+            "class": "MUS",
+            "consequence": "Subtype Confusion",
+            "is_final": false,
+            "operation": "Write",
+            "step": 53
+          },
+          {
+            "cause": "Wrong Result",
+            "class": "MUS",
+            "consequence": "Type Confusion",
+            "is_final": false,
+            "operation": "Read",
+            "step": 54
+          },
+          {
+            "cause": "Wrong Size",
+            "class": "MUS",
+            "consequence": "Undefined",
+            "is_final": false,
+            "operation": "Write",
+            "step": 55
+          },
+          {
+            "cause": "Wrong Type",
+            "class": "MUS",
+            "consequence": "Uninitialized Object",
+            "is_final": false,
+            "operation": "Read",
+            "step": 56
+          },
+          {
+            "cause": "Wrong Type Resolved",
+            "class": "MUS",
+            "consequence": "Uninitialized Pointer Dereference",
+            "is_final": false,
+            "operation": "Write",
+            "step": 57
+          },
+          {
+            "cause": "Wrong Value",
+            "class": "MUS",
+            "consequence": "Untrusted Pointer Dereference",
+            "is_final": false,
+            "operation": "Read",
+            "step": 58
+          },
+          {
+            "cause": "Missing Code",
+            "class": "MUS",
+            "consequence": "Invalid Data",
+            "is_final": true,
+            "operation": "Initialize Object",
+            "step": 59
+          }
+        ]
+      },
+      "pinned_run": {
+        "api_mode": "completions",
+        "chain_sha256": "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+        "constrained": true,
+        "evidence": {
+          "bundle_keys": [
+            "advisory_pages",
+            "advisory_text",
+            "cvss",
+            "cwe_mappings",
+            "description",
+            "fetch_failures",
+            "references",
+            "references_tagged"
+          ],
+          "evidence_sha256": "ab6730b589f26719759dca1c945ee8850600199b38fc07b1e93bdcb87f816bf8",
+          "evidence_used": true,
+          "fetched": true,
+          "from_store": true,
+          "n_fetch_failures": 3
+        },
+        "generated_at": "2026-07-08T10:33:53.742530+00:00",
+        "generator_version": "1.0.0",
+        "mock": false,
+        "model": "gemma_4_31b",
+        "prompt_sha256": "8a928cedf59e7481e40219449a2646a0faf392866e9951942022390245752abc",
+        "slot_doc_content_sha256": "58c4e573b9f4e360f086f98787716216cb79f17d7e7d020ffa9dc595e3525d58",
+        "temperature": 0.0,
+        "verifier": {
+          "errors": [
+            "consequence 'Not Cleared Object' is a final error but is_final is false",
+            "consequence 'Object Corruption' is a final error but is_final is false",
+            "consequence 'Type Confusion' is a final error but is_final is false",
+            "consequence 'Undefined' is a final error but is_final is false",
+            "consequence 'Use After Deallocate' is a final error but is_final is false",
+            "consequence 'Wrong Access Function' is a final error but is_final is false",
+            "consequence 'Wrong Access Object' is a final error but is_final is false",
+            "consequence 'Wrong Access Type' is a final error but is_final is false",
+            "consequence 'Buffer Over-Read' is a final error but is_final is false",
+            "consequence 'Buffer Overflow' is a final error but is_final is false",
+            "consequence 'Buffer Under-Read' is a final error but is_final is false",
+            "consequence 'Buffer Underflow' is a final error but is_final is false",
+            "consequence 'Command Injection' is a final error but is_final is false",
+            "consequence 'Double Deallocate' is a final error but is_final is false",
+            "consequence 'File Injection' is a final error but is_final is false",
+            "consequence 'Memory Leak' is a final error but is_final is false",
+            "consequence 'NULL Pointer Dereference' is a final error but is_final is false",
+            "consequence 'Not Cleared Object' is a final error but is_final is false",
+            "consequence 'Not Enough Memory' is a final error but is_final is false",
+            "consequence 'Object Corruption' is a final error but is_final is false",
+            "consequence 'Parameter Injection' is a final error but is_final is false",
+            "consequence 'Query Injection' is a final error but is_final is false",
+            "consequence 'Source Code Injection' is a final error but is_final is false",
+            "consequence 'Type Confusion' is a final error but is_final is false",
+            "consequence 'Undefined' is a final error but is_final is false",
+            "consequence 'Uninitialized Object' is a final error but is_final is false",
+            "consequence 'Uninitialized Pointer Dereference' is a final error but is_final is false",
+            "consequence 'Untrusted Pointer Dereference' is a final error but is_final is false",
+            "is_final is true but 'Invalid Data' is not a final-error value",
+            "<Underbound Pointer, Write> -> Buffer Overflow is invalid: pointer is below the lower bound while the Write is over the upper bound",
+            "error 'Subtype Confusion' is a Type fault but next cause 'Corrupted Data' is a Data fault; types must match",
+            "error 'Wrong Argument Type' is a Type fault but next cause 'Insufficient Size' is a Size fault; types must match",
+            "error 'Wrong Function Resolved' is a Name fault but next cause 'Invalid Data' is a Data fault; types must match",
+            "error 'Wrong Generic Function Bound' is a Name fault but next cause 'Mismatched Argument' is a Type fault; types must match",
+            "error 'Wrong Generic Type' is a Type fault but next cause 'Missing Overloaded Function' is a Name fault; types must match",
+            "error 'Wrong Index' is a Data fault but next cause 'Missing Overridden Function' is a Name fault; types must match",
+            "error 'Wrong Object Resolved' is a Name fault but next cause 'NULL Pointer' is a Address fault; types must match",
+            "error 'Wrong Object Type Resolved' is a Name fault but next cause 'Over Range' is a Data fault; types must match",
+            "error 'Wrong Overloaded Function Bound' is a Name fault but next cause 'Overbound Pointer' is a Address fault; types must match",
+            "error 'Wrong Overridden Function Bound' is a Name fault but next cause 'Rounded Value' is a Data fault; types must match",
+            "error 'Wrong Result' is a Data fault but next cause 'Subtype Confusion' is a Type fault; types must match",
+            "error 'Wrong Type' is a Type fault but next cause 'Tampered Policy Data' is a Data fault; types must match",
+            "error 'Wrong Type Resolved' is a Name fault but next cause 'Truncated Value' is a Data fault; types must match",
+            "error 'Subtype Confusion' is a Type fault but next cause 'Wrong Result' is a Data fault; types must match"
+          ],
+          "ok": false,
+          "warnings": [
+            "operation 'Clear' is not a known direct predecessor of 'Write' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)",
+            "operation 'Read' is not a known direct predecessor of 'Initialize Object' in the BF bugs model; verify no operation is missing (a possible Missing Code gap)"
+          ]
+        }
+      },
+      "variant_distribution": [
+        {
+          "run_ids": [
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56",
+            "51c51c01ec8aba7c2d4f5b7e8e7b4926136ddc20b011cd01e78ae803fac20e56"
+          ],
+          "size": 24
+        },
+        {
+          "run_ids": [
+            "fc5ddfdf314e7730e6e92869bd87dacdb12b067e9146daacaf9c026e1e0a808f"
+          ],
+          "size": 1
+        }
+      ]
+    }
+  }
+]

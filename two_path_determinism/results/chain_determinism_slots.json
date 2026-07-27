@@ -1,0 +1,668 @@
+{
+  "chains_dir": "C:\\Users\\shafi\\.cve2bf\\chains_out",
+  "groups": [
+    {
+      "cve": "CVE-2016-15055",
+      "exact_D_wilson95": [
+        0.9992,
+        1.0
+      ],
+      "exact_determinism_D": 1.0,
+      "k_chains": 100,
+      "matrix_key": "1261d04eb23b0ce1ed661137e65516d651f70caf2668ad6b6122d6ccb1ebe848",
+      "mock": false,
+      "modal_share": 1.0,
+      "n_pairs": 4950,
+      "n_variants": 1,
+      "normalized_entropy": 0.0,
+      "per_axis_agreement": {
+        "chain_length": 1.0,
+        "failure_set": 1.0,
+        "root_cause": 1.0,
+        "root_class": 1.0,
+        "root_consequence": 1.0,
+        "root_operation": 1.0,
+        "sink_cause": 1.0,
+        "sink_class": 1.0,
+        "sink_consequence": 1.0,
+        "sink_operation": 1.0
+      },
+      "structural_similarity_S": 1.0
+    },
+    {
+      "cve": "CVE-2020-1695",
+      "exact_D_wilson95": [
+        0.9213,
+        1.0
+      ],
+      "exact_determinism_D": 1.0,
+      "k_chains": 10,
+      "matrix_key": "ccb4aa909fe63342c459bf9f48ac5ae798e1be4c8587536d6c3b8e2484ccb260",
+      "mock": false,
+      "modal_share": 1.0,
+      "n_pairs": 45,
+      "n_variants": 1,
+      "normalized_entropy": 0.0,
+      "per_axis_agreement": {
+        "chain_length": 1.0,
+        "failure_set": 1.0,
+        "root_cause": 1.0,
+        "root_class": 1.0,
+        "root_consequence": 1.0,
+        "root_operation": 1.0,
+        "sink_cause": 1.0,
+        "sink_class": 1.0,
+        "sink_consequence": 1.0,
+        "sink_operation": 1.0
+      },
+      "structural_similarity_S": 1.0
+    },
+    {
+      "cve": "CVE-2020-1695",
+      "exact_D_wilson95": [
+        0.9121,
+        0.9317
+      ],
+      "exact_determinism_D": 0.9224561403508772,
+      "k_chains": 76,
+      "matrix_key": "beefa26024e5becf2dd9f5a5d22d20826a9165593f27b557dc30d179c4b36190",
+      "mock": false,
+      "modal_share": 0.9605263157894737,
+      "n_pairs": 2850,
+      "n_variants": 3,
+      "normalized_entropy": 0.044194229918888356,
+      "per_axis_agreement": {
+        "chain_length": 0.9224561403508772,
+        "failure_set": 0.9231578947368421,
+        "root_cause": 1.0,
+        "root_class": 1.0,
+        "root_consequence": 1.0,
+        "root_operation": 1.0,
+        "sink_cause": 0.9224561403508772,
+        "sink_class": 0.9224561403508772,
+        "sink_consequence": 0.9224561403508772,
+        "sink_operation": 0.9224561403508772
+      },
+      "structural_similarity_S": 0.9387551170118551
+    },
+    {
+      "cve": "CVE-2021-21019",
+      "exact_D_wilson95": [
+        0.9213,
+        1.0
+      ],
+      "exact_determinism_D": 1.0,
+      "k_chains": 10,
+      "matrix_key": "e274ef834344d7c3f4368629632d817e1bae05fdee65aa5c824cc445b5ef352d",
+      "mock": false,
+      "modal_share": 1.0,
+      "n_pairs": 45,
+      "n_variants": 1,
+      "normalized_entropy": 0.0,
+      "per_axis_agreement": {
+        "chain_length": 1.0,
+        "failure_set": 1.0,
+        "root_cause": 1.0,
+        "root_class": 1.0,
+        "root_consequence": 1.0,
+        "root_operation": 1.0,
+        "sink_cause": 1.0,
+        "sink_class": 1.0,
+        "sink_consequence": 1.0,
+        "sink_operation": 1.0
+      },
+      "structural_similarity_S": 1.0
+    },
+    {
+      "cve": "CVE-2021-21019",
+      "exact_D_wilson95": [
+        0.9727,
+        0.9819
+      ],
+      "exact_determinism_D": 0.9777777777777777,
+      "k_chains": 90,
+      "matrix_key": "2b7b973116a02d053652e3bb3ca70fd6215e10da1deb0783e761c23089429310",
+      "mock": false,
+      "modal_share": 0.9888888888888889,
+      "n_pairs": 4005,
+      "n_variants": 2,
+      "normalized_entropy": 0.013566582258380906,
+      "per_axis_agreement": {
+        "chain_length": 1.0,
+        "failure_set": 1.0,
+        "root_cause": 1.0,
+        "root_class": 1.0,
+        "root_consequence": 1.0,
+        "root_operation": 1.0,
+        "sink_cause": 0.9777777777777777,
+        "sink_class": 1.0,
+        "sink_consequence": 0.9777777777777777,
+        "sink_operation": 0.9777777777777777
+      },
+      "structural_similarity_S": 0.9898989898989898
+    },
+    {
+      "cve": "CVE-2023-5023",
+      "exact_D_wilson95": [
+        0.9992,
+        1.0
+      ],
+      "exact_determinism_D": 1.0,
+      "k_chains": 100,
+      "matrix_key": "65b2f396860757833ab17af6497f175c926662758aecd160bd910a7b082b9bda",
+      "mock": false,
+      "modal_share": 1.0,
+      "n_pairs": 4950,
+      "n_variants": 1,
+      "normalized_entropy": 0.0,
+      "per_axis_agreement": {
+        "chain_length": 1.0,
+        "failure_set": 1.0,
+        "root_cause": 1.0,
+        "root_class": 1.0,
+        "root_consequence": 1.0,
+        "root_operation": 1.0,
+        "sink_cause": 1.0,
+        "sink_class": 1.0,
+        "sink_consequence": 1.0,
+        "sink_operation": 1.0
+      },
+      "structural_similarity_S": 1.0
+    },
+    {
+      "cve": "CVE-2023-51506",
+      "exact_D_wilson95": [
+        0.9757,
+        0.9835
+      ],
+      "exact_determinism_D": 0.98,
+      "k_chains": 100,
+      "matrix_key": "592f5ded0b72aebef3ca31fd8bc2015c6c348d16fbe04f35b4a4d64cffd0a0b8",
+      "mock": false,
+      "modal_share": 0.99,
+      "n_pairs": 4950,
+      "n_variants": 2,
+      "normalized_entropy": 0.012160578674212793,
+      "per_axis_agreement": {
+        "chain_length": 0.98,
+        "failure_set": 1.0,
+        "root_cause": 1.0,
+        "root_class": 1.0,
+        "root_consequence": 1.0,
+        "root_operation": 1.0,
+        "sink_cause": 0.98,
+        "sink_class": 1.0,
+        "sink_consequence": 0.98,
+        "sink_operation": 1.0
+      },
+      "structural_similarity_S": 0.984271186440678
+    },
+    {
+      "cve": "CVE-2023-6526",
+      "exact_D_wilson95": [
+        0.9992,
+        1.0
+      ],
+      "exact_determinism_D": 1.0,
+      "k_chains": 100,
+      "matrix_key": "834cc559beb87e2df70e7f1283d3af670ae48e935887270e33a243916cdd9e47",
+      "mock": false,
+      "modal_share": 1.0,
+      "n_pairs": 4950,
+      "n_variants": 1,
+      "normalized_entropy": 0.0,
+      "per_axis_agreement": {
+        "chain_length": 1.0,
+        "failure_set": 1.0,
+        "root_cause": 1.0,
+        "root_class": 1.0,
+        "root_consequence": 1.0,
+        "root_operation": 1.0,
+        "sink_cause": 1.0,
+        "sink_class": 1.0,
+        "sink_consequence": 1.0,
+        "sink_operation": 1.0
+      },
+      "structural_similarity_S": 1.0
+    },
+    {
+      "cve": "CVE-2024-36624",
+      "exact_D_wilson95": [
+        0.9992,
+        1.0
+      ],
+      "exact_determinism_D": 1.0,
+      "k_chains": 100,
+      "matrix_key": "645a4d7c25b7551ae0e6a43150261afa2250c26027b9b0ef203fb7115dea1995",
+      "mock": false,
+      "modal_share": 1.0,
+      "n_pairs": 4950,
+      "n_variants": 1,
+      "normalized_entropy": 0.0,
+      "per_axis_agreement": {
+        "chain_length": 1.0,
+        "failure_set": 1.0,
+        "root_cause": 1.0,
+        "root_class": 1.0,
+        "root_consequence": 1.0,
+        "root_operation": 1.0,
+        "sink_cause": 1.0,
+        "sink_class": 1.0,
+        "sink_consequence": 1.0,
+        "sink_operation": 1.0
+      },
+      "structural_similarity_S": 1.0
+    },
+    {
+      "cve": "CVE-2024-3674",
+      "exact_D_wilson95": [
+        0.8837,
+        0.9457
+      ],
+      "exact_determinism_D": 0.92,
+      "k_chains": 25,
+      "matrix_key": "0f2587676ab65e88c6c62f9fcdbb74752fb896b11ff1532f7c44d20cc395e064",
+      "mock": false,
+      "modal_share": 0.96,
+      "n_pairs": 300,
+      "n_variants": 2,
+      "normalized_entropy": 0.05217478302104108,
+      "per_axis_agreement": {
+        "chain_length": 0.92,
+        "failure_set": 0.92,
+        "root_cause": 1.0,
+        "root_class": 1.0,
+        "root_consequence": 1.0,
+        "root_operation": 1.0,
+        "sink_cause": 0.92,
+        "sink_class": 1.0,
+        "sink_consequence": 0.92,
+        "sink_operation": 0.92
+      },
+      "structural_similarity_S": 0.9349333333333334
+    }
+  ],
+  "n_files": 8,
+  "n_scored_groups": 10,
+  "per_file": [
+    {
+      "file": "cve-2016-15055-chains.json",
+      "groups": [
+        {
+          "cve": "CVE-2016-15055",
+          "k_chains": 100,
+          "matrix_key": "1261d04eb23b0ce1ed661137e65516d651f70caf2668ad6b6122d6ccb1ebe848",
+          "metrics": {
+            "exact_D_wilson95": [
+              0.9992,
+              1.0
+            ],
+            "exact_determinism_D": 1.0,
+            "k_chains": 100,
+            "modal_share": 1.0,
+            "n_pairs": 4950,
+            "n_variants": 1,
+            "normalized_entropy": 0.0,
+            "per_axis_agreement": {
+              "chain_length": 1.0,
+              "failure_set": 1.0,
+              "root_cause": 1.0,
+              "root_class": 1.0,
+              "root_consequence": 1.0,
+              "root_operation": 1.0,
+              "sink_cause": 1.0,
+              "sink_class": 1.0,
+              "sink_consequence": 1.0,
+              "sink_operation": 1.0
+            },
+            "structural_similarity_S": 1.0
+          },
+          "mock": false
+        }
+      ]
+    },
+    {
+      "file": "cve-2020-1695-chains.json",
+      "groups": [
+        {
+          "cve": "CVE-2020-1695",
+          "k_chains": 10,
+          "matrix_key": "ccb4aa909fe63342c459bf9f48ac5ae798e1be4c8587536d6c3b8e2484ccb260",
+          "metrics": {
+            "exact_D_wilson95": [
+              0.9213,
+              1.0
+            ],
+            "exact_determinism_D": 1.0,
+            "k_chains": 10,
+            "modal_share": 1.0,
+            "n_pairs": 45,
+            "n_variants": 1,
+            "normalized_entropy": 0.0,
+            "per_axis_agreement": {
+              "chain_length": 1.0,
+              "failure_set": 1.0,
+              "root_cause": 1.0,
+              "root_class": 1.0,
+              "root_consequence": 1.0,
+              "root_operation": 1.0,
+              "sink_cause": 1.0,
+              "sink_class": 1.0,
+              "sink_consequence": 1.0,
+              "sink_operation": 1.0
+            },
+            "structural_similarity_S": 1.0
+          },
+          "mock": false
+        },
+        {
+          "cve": "CVE-2020-1695",
+          "k_chains": 76,
+          "matrix_key": "beefa26024e5becf2dd9f5a5d22d20826a9165593f27b557dc30d179c4b36190",
+          "metrics": {
+            "exact_D_wilson95": [
+              0.9121,
+              0.9317
+            ],
+            "exact_determinism_D": 0.9224561403508772,
+            "k_chains": 76,
+            "modal_share": 0.9605263157894737,
+            "n_pairs": 2850,
+            "n_variants": 3,
+            "normalized_entropy": 0.044194229918888356,
+            "per_axis_agreement": {
+              "chain_length": 0.9224561403508772,
+              "failure_set": 0.9231578947368421,
+              "root_cause": 1.0,
+              "root_class": 1.0,
+              "root_consequence": 1.0,
+              "root_operation": 1.0,
+              "sink_cause": 0.9224561403508772,
+              "sink_class": 0.9224561403508772,
+              "sink_consequence": 0.9224561403508772,
+              "sink_operation": 0.9224561403508772
+            },
+            "structural_similarity_S": 0.9387551170118551
+          },
+          "mock": false
+        }
+      ]
+    },
+    {
+      "file": "cve-2021-21019-chains.json",
+      "groups": [
+        {
+          "cve": "CVE-2021-21019",
+          "k_chains": 10,
+          "matrix_key": "e274ef834344d7c3f4368629632d817e1bae05fdee65aa5c824cc445b5ef352d",
+          "metrics": {
+            "exact_D_wilson95": [
+              0.9213,
+              1.0
+            ],
+            "exact_determinism_D": 1.0,
+            "k_chains": 10,
+            "modal_share": 1.0,
+            "n_pairs": 45,
+            "n_variants": 1,
+            "normalized_entropy": 0.0,
+            "per_axis_agreement": {
+              "chain_length": 1.0,
+              "failure_set": 1.0,
+              "root_cause": 1.0,
+              "root_class": 1.0,
+              "root_consequence": 1.0,
+              "root_operation": 1.0,
+              "sink_cause": 1.0,
+              "sink_class": 1.0,
+              "sink_consequence": 1.0,
+              "sink_operation": 1.0
+            },
+            "structural_similarity_S": 1.0
+          },
+          "mock": false
+        },
+        {
+          "cve": "CVE-2021-21019",
+          "k_chains": 90,
+          "matrix_key": "2b7b973116a02d053652e3bb3ca70fd6215e10da1deb0783e761c23089429310",
+          "metrics": {
+            "exact_D_wilson95": [
+              0.9727,
+              0.9819
+            ],
+            "exact_determinism_D": 0.9777777777777777,
+            "k_chains": 90,
+            "modal_share": 0.9888888888888889,
+            "n_pairs": 4005,
+            "n_variants": 2,
+            "normalized_entropy": 0.013566582258380906,
+            "per_axis_agreement": {
+              "chain_length": 1.0,
+              "failure_set": 1.0,
+              "root_cause": 1.0,
+              "root_class": 1.0,
+              "root_consequence": 1.0,
+              "root_operation": 1.0,
+              "sink_cause": 0.9777777777777777,
+              "sink_class": 1.0,
+              "sink_consequence": 0.9777777777777777,
+              "sink_operation": 0.9777777777777777
+            },
+            "structural_similarity_S": 0.9898989898989898
+          },
+          "mock": false
+        }
+      ]
+    },
+    {
+      "file": "cve-2023-5023-chains.json",
+      "groups": [
+        {
+          "cve": "CVE-2023-5023",
+          "k_chains": 100,
+          "matrix_key": "65b2f396860757833ab17af6497f175c926662758aecd160bd910a7b082b9bda",
+          "metrics": {
+            "exact_D_wilson95": [
+              0.9992,
+              1.0
+            ],
+            "exact_determinism_D": 1.0,
+            "k_chains": 100,
+            "modal_share": 1.0,
+            "n_pairs": 4950,
+            "n_variants": 1,
+            "normalized_entropy": 0.0,
+            "per_axis_agreement": {
+              "chain_length": 1.0,
+              "failure_set": 1.0,
+              "root_cause": 1.0,
+              "root_class": 1.0,
+              "root_consequence": 1.0,
+              "root_operation": 1.0,
+              "sink_cause": 1.0,
+              "sink_class": 1.0,
+              "sink_consequence": 1.0,
+              "sink_operation": 1.0
+            },
+            "structural_similarity_S": 1.0
+          },
+          "mock": false
+        }
+      ]
+    },
+    {
+      "file": "cve-2023-51506-chains.json",
+      "groups": [
+        {
+          "cve": "CVE-2023-51506",
+          "k_chains": 100,
+          "matrix_key": "592f5ded0b72aebef3ca31fd8bc2015c6c348d16fbe04f35b4a4d64cffd0a0b8",
+          "metrics": {
+            "exact_D_wilson95": [
+              0.9757,
+              0.9835
+            ],
+            "exact_determinism_D": 0.98,
+            "k_chains": 100,
+            "modal_share": 0.99,
+            "n_pairs": 4950,
+            "n_variants": 2,
+            "normalized_entropy": 0.012160578674212793,
+            "per_axis_agreement": {
+              "chain_length": 0.98,
+              "failure_set": 1.0,
+              "root_cause": 1.0,
+              "root_class": 1.0,
+              "root_consequence": 1.0,
+              "root_operation": 1.0,
+              "sink_cause": 0.98,
+              "sink_class": 1.0,
+              "sink_consequence": 0.98,
+              "sink_operation": 1.0
+            },
+            "structural_similarity_S": 0.984271186440678
+          },
+          "mock": false
+        }
+      ]
+    },
+    {
+      "file": "cve-2023-6526-chains.json",
+      "groups": [
+        {
+          "cve": "CVE-2023-6526",
+          "k_chains": 100,
+          "matrix_key": "834cc559beb87e2df70e7f1283d3af670ae48e935887270e33a243916cdd9e47",
+          "metrics": {
+            "exact_D_wilson95": [
+              0.9992,
+              1.0
+            ],
+            "exact_determinism_D": 1.0,
+            "k_chains": 100,
+            "modal_share": 1.0,
+            "n_pairs": 4950,
+            "n_variants": 1,
+            "normalized_entropy": 0.0,
+            "per_axis_agreement": {
+              "chain_length": 1.0,
+              "failure_set": 1.0,
+              "root_cause": 1.0,
+              "root_class": 1.0,
+              "root_consequence": 1.0,
+              "root_operation": 1.0,
+              "sink_cause": 1.0,
+              "sink_class": 1.0,
+              "sink_consequence": 1.0,
+              "sink_operation": 1.0
+            },
+            "structural_similarity_S": 1.0
+          },
+          "mock": false
+        }
+      ]
+    },
+    {
+      "file": "cve-2024-36624-chains.json",
+      "groups": [
+        {
+          "cve": "CVE-2024-36624",
+          "k_chains": 100,
+          "matrix_key": "645a4d7c25b7551ae0e6a43150261afa2250c26027b9b0ef203fb7115dea1995",
+          "metrics": {
+            "exact_D_wilson95": [
+              0.9992,
+              1.0
+            ],
+            "exact_determinism_D": 1.0,
+            "k_chains": 100,
+            "modal_share": 1.0,
+            "n_pairs": 4950,
+            "n_variants": 1,
+            "normalized_entropy": 0.0,
+            "per_axis_agreement": {
+              "chain_length": 1.0,
+              "failure_set": 1.0,
+              "root_cause": 1.0,
+              "root_class": 1.0,
+              "root_consequence": 1.0,
+              "root_operation": 1.0,
+              "sink_cause": 1.0,
+              "sink_class": 1.0,
+              "sink_consequence": 1.0,
+              "sink_operation": 1.0
+            },
+            "structural_similarity_S": 1.0
+          },
+          "mock": false
+        }
+      ]
+    },
+    {
+      "file": "cve-2024-3674-chains.json",
+      "groups": [
+        {
+          "cve": "CVE-2024-3674",
+          "k_chains": 25,
+          "matrix_key": "0f2587676ab65e88c6c62f9fcdbb74752fb896b11ff1532f7c44d20cc395e064",
+          "metrics": {
+            "exact_D_wilson95": [
+              0.8837,
+              0.9457
+            ],
+            "exact_determinism_D": 0.92,
+            "k_chains": 25,
+            "modal_share": 0.96,
+            "n_pairs": 300,
+            "n_variants": 2,
+            "normalized_entropy": 0.05217478302104108,
+            "per_axis_agreement": {
+              "chain_length": 0.92,
+              "failure_set": 0.92,
+              "root_cause": 1.0,
+              "root_class": 1.0,
+              "root_consequence": 1.0,
+              "root_operation": 1.0,
+              "sink_cause": 0.92,
+              "sink_class": 1.0,
+              "sink_consequence": 0.92,
+              "sink_operation": 0.92
+            },
+            "structural_similarity_S": 0.9349333333333334
+          },
+          "mock": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "exact_determinism_D": {
+      "max": 1.0,
+      "mean": 0.9800233918128655,
+      "median": 1.0,
+      "min": 0.92,
+      "n_groups": 10
+    },
+    "fully_deterministic_groups": 6,
+    "per_axis_agreement_mean": {
+      "chain_length": 0.9822456140350877,
+      "failure_set": 0.9843157894736843,
+      "root_cause": 1.0,
+      "root_class": 1.0,
+      "root_consequence": 1.0,
+      "root_operation": 1.0,
+      "sink_cause": 0.9800233918128655,
+      "sink_class": 0.9922456140350878,
+      "sink_consequence": 0.9800233918128655,
+      "sink_operation": 0.9820233918128656
+    },
+    "structural_similarity_S": {
+      "max": 1.0,
+      "mean": 0.9847858626684856,
+      "median": 1.0,
+      "min": 0.9349333333333334,
+      "n_groups": 10
+    }
+  }
+}

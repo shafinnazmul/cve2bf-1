@@ -1,0 +1,992 @@
+{
+  "bfcve_parsed": [
+    "CVE-2004-1287",
+    "CVE-2006-2362",
+    "CVE-2007-1320",
+    "CVE-2007-6429",
+    "CVE-2008-4539",
+    "CVE-2013-4930",
+    "CVE-2013-4934",
+    "CVE-2014-0160",
+    "CVE-2015-0235",
+    "CVE-2015-5221",
+    "CVE-2017-17833",
+    "CVE-2018-14557",
+    "CVE-2019-14814",
+    "CVE-2021-21834",
+    "CVE-2022-34835",
+    "CVE-2023-1283",
+    "CVE-2023-2356",
+    "CVE-2023-2564",
+    "CVE-2023-3765",
+    "CVE-2024-26148"
+  ],
+  "classes_parsed": [
+    "DCL",
+    "DVL",
+    "DVR",
+    "MAD",
+    "MMN",
+    "MUS",
+    "NRS",
+    "TCM",
+    "TCV"
+  ],
+  "derivation_principle": "Every slot a complete BFCVE specification instance must populate is a candidate determinism axis; classification as FREE / DERIVED / FREE-TEXT encodes the published BF rules (see rules).",
+  "registry_name": "BF candidate determinism dimension registry",
+  "rules": {
+    "R-CHAINPOS": "Chain position: the root cause is a bug or hardware-induced fault; every non-root cause is a fault; only the sink consequence is a final error. Authority: NIST SP 800-231, Sec. 1 and Sec. 3 (definition of vulnerability as a chain).",
+    "R-EXPLOIT": "The final error introduces an exploit vector toward a failure, so the failure class follows from the sink final error. Authority: NIST SP 800-231, Sec. 3; published BFCVE specifications.",
+    "R-FLOW": "Operation flow: causation between weaknesses is guided by the valid flow of operations of the BF bugs models; a broken flow implies a Missing Code bug. Authority: NIST SP 800-231, Sec. 7.2 and the BF bugs models, Sec. 5.",
+    "R-ORTHO": "Orthogonality: the operation sets of any two BF classes are disjoint, so the operation uniquely identifies the class. Authority: NIST SP 800-231, Sec. 3 Bugs Framework Formalism.",
+    "R-TYPEMATCH": "Causation between weaknesses is by error-type to fault-type match, so a non-root cause type equals the predecessor consequence type. Authority: NIST SP 800-231, Sec. 7.2 BF Vulnerability Specification Model.",
+    "R-VALUEPROP": "Error-value to fault-value propagation: a non-root cause value equals or maps from the predecessor consequence value. Authority: NIST SP 800-231, Sec. 7.2."
+  },
+  "slots": [
+    {
+      "classification": "FREE",
+      "determining_rule": null,
+      "id": "C1",
+      "level": "chain",
+      "name": "chain_length (number of weaknesses)",
+      "notes": "Estimated from the generated description as propagation links plus chain terminals; verify against the per-CVE figures.",
+      "observed_in_published_bfcve": {
+        "distinct_observed_estimates": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7
+        ]
+      },
+      "value_domain_from_taxonomy": "positive integer"
+    },
+    {
+      "classification": "FREE",
+      "determining_rule": null,
+      "id": "C2",
+      "level": "chain",
+      "name": "convergence structure",
+      "notes": "More than one chain terminal in one specification indicates convergence.",
+      "observed_in_published_bfcve": {
+        "distinct_observed_terminal_counts": [
+          1
+        ]
+      },
+      "value_domain_from_taxonomy": "single chain or converged chains"
+    },
+    {
+      "classification": "FREE",
+      "determining_rule": "R-CHAINPOS",
+      "id": "C3",
+      "level": "chain",
+      "name": "root cause category",
+      "notes": "Free at the root only; see W4.",
+      "observed_in_published_bfcve": {
+        "cause_consequence_types_observed": [
+          "Code Bug",
+          "Data Error/Fault",
+          "Injection Final Error"
+        ]
+      },
+      "value_domain_from_taxonomy": [
+        "Code Bug",
+        "Specification Bug",
+        "hardware-induced Fault"
+      ]
+    },
+    {
+      "classification": "PARTIALLY-DERIVED",
+      "determining_rule": "R-EXPLOIT",
+      "id": "C4",
+      "level": "chain",
+      "name": "failure class(es)",
+      "notes": "The free decision is the sink final error (W9); the failure follows the exploit vector from it.",
+      "observed_in_published_bfcve": {
+        "observed_failure_classes": [
+          "ACE",
+          "DOS",
+          "IEX",
+          "TPR"
+        ],
+        "provenance": [
+          "CVE-2004-1287",
+          "CVE-2006-2362",
+          "CVE-2007-1320",
+          "CVE-2007-6429",
+          "CVE-2008-4539",
+          "CVE-2013-4930",
+          "CVE-2013-4934",
+          "CVE-2014-0160",
+          "CVE-2015-0235",
+          "CVE-2015-5221",
+          "CVE-2017-17833",
+          "CVE-2018-14557",
+          "CVE-2019-14814",
+          "CVE-2021-21834",
+          "CVE-2022-34835",
+          "CVE-2023-1283",
+          "CVE-2023-2356",
+          "CVE-2023-2564",
+          "CVE-2023-3765",
+          "CVE-2024-26148"
+        ]
+      },
+      "value_domain_from_taxonomy": "BF failure taxonomy (see SP 800-231 Sec. 6)"
+    },
+    {
+      "classification": "DERIVED",
+      "determining_rule": "R-EXPLOIT",
+      "id": "C5",
+      "level": "chain",
+      "name": "exploit vector",
+      "notes": "",
+      "observed_in_published_bfcve": {},
+      "value_domain_from_taxonomy": "final-error to exploit-vector mapping"
+    },
+    {
+      "classification": "DERIVED",
+      "determining_rule": "R-FLOW",
+      "id": "C6",
+      "level": "chain",
+      "name": "Missing Code forced by broken operation flow",
+      "notes": "",
+      "observed_in_published_bfcve": {},
+      "value_domain_from_taxonomy": "boolean"
+    },
+    {
+      "classification": "FREE-TEXT",
+      "determining_rule": null,
+      "id": "C7",
+      "level": "chain",
+      "name": "vendor:product",
+      "notes": "Metadata, not a taxon; excluded from taxon determinism.",
+      "observed_in_published_bfcve": {
+        "observed": [
+          "builder:qwik",
+          "denx:u-boot",
+          "fedoraproject:fedora",
+          "gnu:binutils",
+          "gnu:glibc",
+          "gpac:gpac",
+          "kvm_qumranet:kvm",
+          "lfprojects:mlflow",
+          "linux:linux_kernel",
+          "nasm:netwide_assembler",
+          "openslp:openslp",
+          "openssl:openssl",
+          "pinterest:querybook",
+          "qemu:qemu",
+          "scanservjs_project:scanservjs",
+          "tenda:ac7_firmware",
+          "wireshark:wireshark",
+          "x.org:evi"
+        ]
+      },
+      "value_domain_from_taxonomy": "CPE-style vendor:product string"
+    },
+    {
+      "classification": "FREE",
+      "determining_rule": null,
+      "id": "W1",
+      "level": "weakness",
+      "name": "operation",
+      "notes": "The primary free axis of a weakness.",
+      "observed_in_published_bfcve": {
+        "observed": [
+          "Allocate",
+          "Calculate",
+          "Coerce",
+          "Correct",
+          "Deallocate",
+          "Declare",
+          "Evaluate",
+          "Initialize Pointer",
+          "Read",
+          "Reallocate-Extend",
+          "Reallocate-Reduce",
+          "Reposition",
+          "Sanitize",
+          "Validate",
+          "Verify",
+          "Write"
+        ],
+        "provenance": [
+          "CVE-2004-1287",
+          "CVE-2006-2362",
+          "CVE-2007-1320",
+          "CVE-2007-6429",
+          "CVE-2008-4539",
+          "CVE-2013-4930",
+          "CVE-2013-4934",
+          "CVE-2014-0160",
+          "CVE-2015-0235",
+          "CVE-2015-5221",
+          "CVE-2017-17833",
+          "CVE-2018-14557",
+          "CVE-2019-14814",
+          "CVE-2021-21834",
+          "CVE-2022-34835",
+          "CVE-2023-1283",
+          "CVE-2023-2356",
+          "CVE-2023-2564",
+          "CVE-2023-3765",
+          "CVE-2024-26148"
+        ]
+      },
+      "value_domain_from_taxonomy": {
+        "all_operations": [
+          "Allocate",
+          "Calculate",
+          "Call",
+          "Cast",
+          "Clear",
+          "Coerce",
+          "Correct",
+          "Deallocate",
+          "Declare",
+          "Define",
+          "Dereference",
+          "Evaluate",
+          "Extend",
+          "Initialize Object",
+          "Initialize Pointer",
+          "Read",
+          "Reallocate-Extend",
+          "Reallocate-Reduce",
+          "Reassign",
+          "Reduce",
+          "Refer",
+          "Reposition",
+          "Sanitize",
+          "Validate",
+          "Verify",
+          "Write"
+        ],
+        "operations_by_class": {
+          "DCL": [
+            "Declare",
+            "Define"
+          ],
+          "DVL": [
+            "Sanitize",
+            "Validate"
+          ],
+          "DVR": [
+            "Correct",
+            "Verify"
+          ],
+          "MAD": [
+            "Dereference",
+            "Initialize Pointer",
+            "Reassign",
+            "Reposition"
+          ],
+          "MMN": [
+            "Allocate",
+            "Deallocate",
+            "Extend",
+            "Reallocate-Extend",
+            "Reallocate-Reduce",
+            "Reduce"
+          ],
+          "MUS": [
+            "Clear",
+            "Initialize Object",
+            "Read",
+            "Write"
+          ],
+          "NRS": [
+            "Call",
+            "Refer"
+          ],
+          "TCM": [
+            "Calculate",
+            "Evaluate"
+          ],
+          "TCV": [
+            "Cast",
+            "Coerce"
+          ]
+        }
+      }
+    },
+    {
+      "classification": "DERIVED",
+      "determining_rule": "R-ORTHO",
+      "id": "W2",
+      "level": "weakness",
+      "name": "class",
+      "notes": "Uniquely identified by the operation.",
+      "observed_in_published_bfcve": {
+        "observed": [
+          "DCL",
+          "DVL",
+          "DVR",
+          "MAD",
+          "MMN",
+          "MUS",
+          "TCM",
+          "TCV"
+        ],
+        "provenance": [
+          "CVE-2004-1287",
+          "CVE-2006-2362",
+          "CVE-2007-1320",
+          "CVE-2007-6429",
+          "CVE-2008-4539",
+          "CVE-2013-4930",
+          "CVE-2013-4934",
+          "CVE-2014-0160",
+          "CVE-2015-0235",
+          "CVE-2015-5221",
+          "CVE-2017-17833",
+          "CVE-2018-14557",
+          "CVE-2019-14814",
+          "CVE-2021-21834",
+          "CVE-2022-34835",
+          "CVE-2023-1283",
+          "CVE-2023-2356",
+          "CVE-2023-2564",
+          "CVE-2023-3765",
+          "CVE-2024-26148"
+        ]
+      },
+      "value_domain_from_taxonomy": [
+        "DCL",
+        "DVL",
+        "DVR",
+        "MAD",
+        "MMN",
+        "MUS",
+        "NRS",
+        "TCM",
+        "TCV"
+      ]
+    },
+    {
+      "classification": "DERIVED",
+      "determining_rule": "R-ORTHO",
+      "id": "W3",
+      "level": "weakness",
+      "name": "class type",
+      "notes": "Follows from the class.",
+      "observed_in_published_bfcve": {},
+      "value_domain_from_taxonomy": [
+        "_INP",
+        "_MEM",
+        "_DAT"
+      ]
+    },
+    {
+      "classification": "FREE-AT-ROOT",
+      "determining_rule": "R-CHAINPOS",
+      "id": "W4",
+      "level": "weakness",
+      "name": "cause category (bug vs fault)",
+      "notes": "Root: bug or hardware-induced fault. Non-root: always a fault.",
+      "observed_in_published_bfcve": {},
+      "value_domain_from_taxonomy": [
+        "Bug",
+        "Fault"
+      ]
+    },
+    {
+      "classification": "FREE-AT-ROOT",
+      "determining_rule": "R-TYPEMATCH",
+      "id": "W5",
+      "level": "weakness",
+      "name": "cause type",
+      "notes": "Non-root cause type equals predecessor consequence type.",
+      "observed_in_published_bfcve": {
+        "observed_types": [
+          "Code Bug",
+          "Data Error/Fault",
+          "Injection Final Error"
+        ]
+      },
+      "value_domain_from_taxonomy": [
+        "Address Fault",
+        "Code Bug",
+        "Data Fault",
+        "Name Fault",
+        "Size Fault",
+        "Specification Bug",
+        "Type Fault"
+      ]
+    },
+    {
+      "classification": "FREE-AT-ROOT",
+      "determining_rule": "R-VALUEPROP",
+      "id": "W6",
+      "level": "weakness",
+      "name": "cause value",
+      "notes": "Non-root cause value equals or maps from predecessor consequence value.",
+      "observed_in_published_bfcve": {
+        "observed_values": [
+          "Buffer Over-Read",
+          "Buffer Overflow",
+          "Command Injection",
+          "Dangling Pointer",
+          "Distorted Value",
+          "Double Deallocate",
+          "Erroneous Code",
+          "File Injection",
+          "Flipped Sign",
+          "Inconsistent Value",
+          "Insufficient Size",
+          "Memory Overflow",
+          "Missing Code",
+          "Overbound Pointer",
+          "Source Code Injection",
+          "Truncated Value",
+          "Under Range",
+          "Use After Deallocate",
+          "Wild Pointer",
+          "Wrap Around",
+          "Wrong Argument",
+          "Wrong Result",
+          "Wrong Size",
+          "Wrong Type",
+          "Wrong Value"
+        ],
+        "provenance": [
+          "CVE-2004-1287",
+          "CVE-2006-2362",
+          "CVE-2007-1320",
+          "CVE-2007-6429",
+          "CVE-2008-4539",
+          "CVE-2013-4930",
+          "CVE-2013-4934",
+          "CVE-2014-0160",
+          "CVE-2015-0235",
+          "CVE-2015-5221",
+          "CVE-2017-17833",
+          "CVE-2018-14557",
+          "CVE-2019-14814",
+          "CVE-2021-21834",
+          "CVE-2022-34835",
+          "CVE-2023-1283",
+          "CVE-2023-2356",
+          "CVE-2023-2564",
+          "CVE-2023-3765",
+          "CVE-2024-26148"
+        ]
+      },
+      "value_domain_from_taxonomy": {
+        "by_type_union": [
+          "Anonymous Scope",
+          "Cast Pointer",
+          "Corrupted Data",
+          "Corrupted Policy Data",
+          "Dangling Pointer",
+          "Downcast Pointer",
+          "Erroneous Code",
+          "Flipped Sign",
+          "Forbidden Address",
+          "Hardcoded Address",
+          "Incomplete Type",
+          "Insufficient Size",
+          "Invalid Data",
+          "Mismatched Argument",
+          "Mismatched Operation",
+          "Missing Code",
+          "Missing Modifier",
+          "Missing Overloaded Function",
+          "Missing Qualifier",
+          "NULL Pointer",
+          "Over Range",
+          "Over-Restrictive Policy",
+          "Overbound Pointer",
+          "Reference vs. Dereference",
+          "Single Owned Address",
+          "Tampered Data",
+          "Tampered Policy Data",
+          "Under Range",
+          "Under-Restrictive Policy",
+          "Underbound Pointer",
+          "Untrusted Pointer",
+          "Wild Pointer",
+          "Wrong Argument",
+          "Wrong Argument Type",
+          "Wrong Code",
+          "Wrong Function Resolved",
+          "Wrong Generic Function Bound",
+          "Wrong Generic Type",
+          "Wrong Index",
+          "Wrong Index Type",
+          "Wrong Modifier",
+          "Wrong Name",
+          "Wrong Object Resolved",
+          "Wrong Object Type Resolved",
+          "Wrong Overloaded Function Bound",
+          "Wrong Overridden Function Bound",
+          "Wrong Position Pointer",
+          "Wrong Qualifier",
+          "Wrong Scope",
+          "Wrong Size",
+          "Wrong Type",
+          "Wrong Type Resolved"
+        ]
+      }
+    },
+    {
+      "classification": "DERIVED",
+      "determining_rule": "R-CHAINPOS",
+      "id": "W7",
+      "level": "weakness",
+      "name": "consequence category (error vs final error)",
+      "notes": "Final if and only if the weakness is the sink.",
+      "observed_in_published_bfcve": {},
+      "value_domain_from_taxonomy": [
+        "Error",
+        "Final Error"
+      ]
+    },
+    {
+      "classification": "FREE",
+      "determining_rule": null,
+      "id": "W8",
+      "level": "weakness",
+      "name": "consequence type",
+      "notes": "",
+      "observed_in_published_bfcve": {
+        "observed_types": [
+          "Code Bug",
+          "Data Error/Fault",
+          "Injection Final Error"
+        ]
+      },
+      "value_domain_from_taxonomy": [
+        "Address Error",
+        "Data Error",
+        "Entity Access Final Error",
+        "Injection Final Error",
+        "Memory Corruption/Disclosure Final Error",
+        "Name Error",
+        "Size Error",
+        "Type Computation Final Error",
+        "Type Conversion Final Error",
+        "Type Error"
+      ]
+    },
+    {
+      "classification": "FREE",
+      "determining_rule": null,
+      "id": "W9",
+      "level": "weakness",
+      "name": "consequence value",
+      "notes": "At the sink this is the final error, the free input to C4.",
+      "observed_in_published_bfcve": {
+        "observed_values": [
+          "Buffer Over-Read",
+          "Buffer Overflow",
+          "Command Injection",
+          "Dangling Pointer",
+          "Distorted Value",
+          "Double Deallocate",
+          "Erroneous Code",
+          "File Injection",
+          "Flipped Sign",
+          "Inconsistent Value",
+          "Insufficient Size",
+          "Memory Overflow",
+          "Missing Code",
+          "Overbound Pointer",
+          "Source Code Injection",
+          "Truncated Value",
+          "Under Range",
+          "Use After Deallocate",
+          "Wild Pointer",
+          "Wrap Around",
+          "Wrong Argument",
+          "Wrong Result",
+          "Wrong Size",
+          "Wrong Type",
+          "Wrong Value"
+        ],
+        "provenance": [
+          "CVE-2004-1287",
+          "CVE-2006-2362",
+          "CVE-2007-1320",
+          "CVE-2007-6429",
+          "CVE-2008-4539",
+          "CVE-2013-4930",
+          "CVE-2013-4934",
+          "CVE-2014-0160",
+          "CVE-2015-0235",
+          "CVE-2015-5221",
+          "CVE-2017-17833",
+          "CVE-2018-14557",
+          "CVE-2019-14814",
+          "CVE-2021-21834",
+          "CVE-2022-34835",
+          "CVE-2023-1283",
+          "CVE-2023-2356",
+          "CVE-2023-2564",
+          "CVE-2023-3765",
+          "CVE-2024-26148"
+        ]
+      },
+      "value_domain_from_taxonomy": {
+        "by_type_union": [
+          "Buffer Over-Read",
+          "Buffer Overflow",
+          "Buffer Under-Read",
+          "Buffer Underflow",
+          "Cast Pointer",
+          "Command Injection",
+          "Dangling Pointer",
+          "Distorted Value",
+          "Double Deallocate",
+          "Downcast Pointer",
+          "File Injection",
+          "Flipped Sign",
+          "Forbidden Address",
+          "Incomplete Type",
+          "Inconsistent Value",
+          "Insufficient Size",
+          "Invalid Data",
+          "Memory Leak",
+          "Memory Overflow",
+          "Missing Overloaded Function",
+          "NULL Pointer",
+          "NULL Pointer Dereference",
+          "Not Cleared Object",
+          "Object Corruption",
+          "Over Range",
+          "Overbound Pointer",
+          "Parameter Injection",
+          "Query Injection",
+          "Rounded Value",
+          "Source Code Injection",
+          "Subtype Confusion",
+          "Truncated Value",
+          "Type Confusion",
+          "Undefined",
+          "Under Range",
+          "Underbound Pointer",
+          "Uninitialized Object",
+          "Uninitialized Pointer Dereference",
+          "Untrusted Pointer",
+          "Untrusted Pointer Dereference",
+          "Use After Deallocate",
+          "Wild Pointer",
+          "Wrap Around",
+          "Wrong Access Function",
+          "Wrong Access Object",
+          "Wrong Access Type",
+          "Wrong Argument Type",
+          "Wrong Function Resolved",
+          "Wrong Generic Function Bound",
+          "Wrong Generic Type",
+          "Wrong Object Resolved",
+          "Wrong Object Type Resolved",
+          "Wrong Overloaded Function Bound",
+          "Wrong Overridden Function Bound",
+          "Wrong Position Pointer",
+          "Wrong Result",
+          "Wrong Type",
+          "Wrong Type Resolved",
+          "Wrong Value"
+        ],
+        "final_error_values": [
+          "Buffer Over-Read",
+          "Buffer Overflow",
+          "Buffer Under-Read",
+          "Buffer Underflow",
+          "Command Injection",
+          "Double Deallocate",
+          "File Injection",
+          "Memory Leak",
+          "Memory Overflow",
+          "NULL Pointer Dereference",
+          "Not Cleared Object",
+          "Object Corruption",
+          "Parameter Injection",
+          "Query Injection",
+          "Source Code Injection",
+          "Subtype Confusion",
+          "Type Confusion",
+          "Undefined",
+          "Uninitialized Pointer Dereference",
+          "Untrusted Pointer Dereference",
+          "Use After Deallocate",
+          "Wrong Access Function",
+          "Wrong Access Object",
+          "Wrong Access Type"
+        ]
+      }
+    },
+    {
+      "classification": "FREE",
+      "determining_rule": null,
+      "id": "W10",
+      "level": "weakness",
+      "name": "operation attributes",
+      "notes": "One value per applicable operation attribute type (Mechanism, Source Code, Execution Space). Source Code and Execution Space are evidence-dependent; report separately.",
+      "observed_in_published_bfcve": {
+        "observed_types": [
+          "Execution Space",
+          "Mechanism",
+          "Source Code"
+        ],
+        "observed_values": [
+          "Admin",
+          "Bare-Metal",
+          "Codebase",
+          "Denylist",
+          "Direct",
+          "Explicit",
+          "Format",
+          "Kernel",
+          "Local",
+          "Operator",
+          "Pass In",
+          "Pass Out",
+          "Quantity",
+          "Range",
+          "Safelist",
+          "Sequential",
+          "Simple",
+          "Standard Library",
+          "Third-Party",
+          "Userland"
+        ],
+        "provenance": [
+          "CVE-2004-1287",
+          "CVE-2006-2362",
+          "CVE-2007-1320",
+          "CVE-2008-4539",
+          "CVE-2013-4930",
+          "CVE-2013-4934",
+          "CVE-2014-0160",
+          "CVE-2015-0235",
+          "CVE-2015-5221",
+          "CVE-2017-17833",
+          "CVE-2018-14557",
+          "CVE-2019-14814",
+          "CVE-2021-21834",
+          "CVE-2022-34835",
+          "CVE-2023-1283",
+          "CVE-2023-2356",
+          "CVE-2023-2564",
+          "CVE-2023-3765",
+          "CVE-2024-26148"
+        ]
+      },
+      "value_domain_from_taxonomy": {
+        "Execution Space": [
+          "Admin",
+          "Bare-Metal",
+          "Kernel",
+          "Local",
+          "Userland"
+        ],
+        "Mechanism": [
+          "Ad-hoc Bind",
+          "Bind",
+          "Data Type",
+          "Denylist",
+          "Direct",
+          "Early Bind",
+          "Explicit",
+          "Format",
+          "Function",
+          "Generics",
+          "Implicit",
+          "Lambda Expression",
+          "Late Bind",
+          "Length",
+          "Method",
+          "Operator",
+          "Other Rules",
+          "Overloading",
+          "Overriding",
+          "Pass In",
+          "Pass Out",
+          "Procedure",
+          "Quantity",
+          "Range",
+          "Resolve",
+          "Safelist",
+          "Sequential",
+          "Simple",
+          "Value"
+        ],
+        "Source Code": [
+          "Codebase",
+          "Compiler/Interpreter",
+          "Standard Library",
+          "Third-Party"
+        ]
+      }
+    },
+    {
+      "classification": "FREE",
+      "determining_rule": null,
+      "id": "W11",
+      "level": "weakness",
+      "name": "operand attributes",
+      "notes": "One value per operand attribute type applicable to the class's operands.",
+      "observed_in_published_bfcve": {
+        "observed_types": [
+          "Address Kind",
+          "Address State",
+          "Data Kind",
+          "Data State",
+          "Name Kind",
+          "Name State",
+          "Size Kind",
+          "Type Kind"
+        ],
+        "observed_values": [
+          "Actual",
+          "Bound",
+          "Data Type",
+          "Entered",
+          "Heap",
+          "Huge",
+          "In Use",
+          "Moderate",
+          "Numeric",
+          "Object",
+          "Primitive",
+          "Resolved",
+          "Stack",
+          "Stored",
+          "Structure",
+          "Transferred",
+          "Used"
+        ],
+        "provenance": [
+          "CVE-2004-1287",
+          "CVE-2006-2362",
+          "CVE-2007-1320",
+          "CVE-2008-4539",
+          "CVE-2013-4930",
+          "CVE-2013-4934",
+          "CVE-2014-0160",
+          "CVE-2015-0235",
+          "CVE-2015-5221",
+          "CVE-2017-17833",
+          "CVE-2018-14557",
+          "CVE-2019-14814",
+          "CVE-2021-21834",
+          "CVE-2022-34835",
+          "CVE-2023-1283",
+          "CVE-2023-2356",
+          "CVE-2023-2564",
+          "CVE-2023-3765",
+          "CVE-2024-26148"
+        ]
+      },
+      "value_domain_from_taxonomy": {
+        "Address Kind": [
+          "Huge",
+          "Little",
+          "Moderate"
+        ],
+        "Address State": [
+          "/other/",
+          "Heap",
+          "Stack"
+        ],
+        "Data Kind": [
+          "Boolean",
+          "Numeric",
+          "Pointer",
+          "Text"
+        ],
+        "Data State": [
+          "Entered",
+          "In Use",
+          "Stored",
+          "Transferred"
+        ],
+        "Name Kind": [
+          "Data Type",
+          "Function",
+          "Namespace",
+          "Object"
+        ],
+        "Name State": [
+          "Bound",
+          "Resolved"
+        ],
+        "Size Kind": [
+          "Actual",
+          "Used"
+        ],
+        "Type Kind": [
+          "Primitive",
+          "Structure"
+        ]
+      }
+    },
+    {
+      "classification": "FREE-TEXT",
+      "determining_rule": null,
+      "id": "W12",
+      "level": "weakness",
+      "name": "sites (code locations)",
+      "notes": "Locational, not taxonomic; measure separately as locational agreement.",
+      "observed_in_published_bfcve": {
+        "example_link_counts": {
+          "CVE-2004-1287": 18,
+          "CVE-2006-2362": 19,
+          "CVE-2007-1320": 30,
+          "CVE-2007-6429": 19,
+          "CVE-2008-4539": 21,
+          "CVE-2013-4930": 19,
+          "CVE-2013-4934": 21,
+          "CVE-2014-0160": 23,
+          "CVE-2015-0235": 18,
+          "CVE-2015-5221": 18,
+          "CVE-2017-17833": 23,
+          "CVE-2018-14557": 17,
+          "CVE-2019-14814": 22,
+          "CVE-2021-21834": 22,
+          "CVE-2022-34835": 25,
+          "CVE-2023-1283": 20,
+          "CVE-2023-2356": 20,
+          "CVE-2023-2564": 20,
+          "CVE-2023-3765": 20,
+          "CVE-2024-26148": 21
+        }
+      },
+      "value_domain_from_taxonomy": "file, line, commit references"
+    },
+    {
+      "classification": "DERIVED",
+      "determining_rule": "R-TYPEMATCH",
+      "id": "L1",
+      "level": "link",
+      "name": "error-type to fault-type match",
+      "notes": "",
+      "observed_in_published_bfcve": {},
+      "value_domain_from_taxonomy": "boolean validity"
+    },
+    {
+      "classification": "DERIVED",
+      "determining_rule": "R-VALUEPROP",
+      "id": "L2",
+      "level": "link",
+      "name": "error-value to fault-value propagation",
+      "notes": "",
+      "observed_in_published_bfcve": {},
+      "value_domain_from_taxonomy": "exact or meaningful value mapping"
+    },
+    {
+      "classification": "DERIVED",
+      "determining_rule": "R-FLOW",
+      "id": "L3",
+      "level": "link",
+      "name": "operation-flow legality",
+      "notes": "SP 800-231 does not exhaustively enumerate cross-class adjacency; score as a pragmatic warning, with published BFCVE chains authoritative evidence of legal adjacency.",
+      "observed_in_published_bfcve": {},
+      "value_domain_from_taxonomy": "legal / illegal (illegal implies Missing Code)"
+    }
+  ]
+}

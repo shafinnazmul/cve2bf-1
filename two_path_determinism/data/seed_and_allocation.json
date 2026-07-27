@@ -1,0 +1,19 @@
+{
+  "allocation": {
+    "S1": 175,
+    "S2": 128,
+    "S3": 54,
+    "S4a": 114,
+    "S4b": 529
+  },
+  "n": 1000,
+  "per_stratum_rng": "random.Random(f'{seed}:{stratum}')",
+  "seed": 20260706,
+  "strata_sizes": {
+    "S1": 55798,
+    "S2": 40803,
+    "S3": 17013,
+    "S4a": 36245,
+    "S4b": 168080
+  }
+}

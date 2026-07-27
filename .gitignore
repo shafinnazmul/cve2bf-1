@@ -4,3 +4,10 @@ __pycache__/
 .env
 *.jsonl
 .pytest_cache/
+two_path_determinism/chains_out/
+two_path_determinism/evidence_chains_out/
+two_path_determinism/logs/
+two_path_determinism/outputs/
+two_path_determinism/rdf_out/
+two_path_determinism/slots_out/
+two_path_determinism/slots_filled/

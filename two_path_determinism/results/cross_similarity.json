@@ -1,0 +1,263 @@
+{
+  "rows": [
+    {
+      "cve": "CVE-2016-15055",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": true,
+        "failure_set": false,
+        "root_cause": false,
+        "root_class": false,
+        "root_consequence": false,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.1818
+    },
+    {
+      "cve": "CVE-2018-7834",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": false,
+        "root_cause": true,
+        "root_class": false,
+        "root_consequence": false,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": true
+      },
+      "structural_similarity_S": 0.1538
+    },
+    {
+      "cve": "CVE-2020-1695",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": false,
+        "root_cause": true,
+        "root_class": false,
+        "root_consequence": true,
+        "root_operation": true,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.022
+    },
+    {
+      "cve": "CVE-2021-21019",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": false,
+        "root_cause": false,
+        "root_class": false,
+        "root_consequence": false,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": true
+      },
+      "structural_similarity_S": 0.2273
+    },
+    {
+      "cve": "CVE-2021-3960",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": false,
+        "root_cause": true,
+        "root_class": false,
+        "root_consequence": true,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.2273
+    },
+    {
+      "cve": "CVE-2022-0817",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": false,
+        "root_cause": true,
+        "root_class": false,
+        "root_consequence": false,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.1818
+    },
+    {
+      "cve": "CVE-2022-23530",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": true,
+        "failure_set": false,
+        "root_cause": true,
+        "root_class": false,
+        "root_consequence": false,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.25
+    },
+    {
+      "cve": "CVE-2023-25657",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": true,
+        "root_cause": true,
+        "root_class": false,
+        "root_consequence": true,
+        "root_operation": true,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.0984
+    },
+    {
+      "cve": "CVE-2023-40699",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": true,
+        "root_cause": true,
+        "root_class": false,
+        "root_consequence": true,
+        "root_operation": true,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.375
+    },
+    {
+      "cve": "CVE-2023-4849",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": false,
+        "root_cause": false,
+        "root_class": false,
+        "root_consequence": false,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.2222
+    },
+    {
+      "cve": "CVE-2023-5023",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": false,
+        "root_cause": false,
+        "root_class": false,
+        "root_consequence": false,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": true
+      },
+      "structural_similarity_S": 0.2353
+    },
+    {
+      "cve": "CVE-2023-51506",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": false,
+        "root_cause": true,
+        "root_class": false,
+        "root_consequence": true,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.0923
+    },
+    {
+      "cve": "CVE-2023-6526",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": false,
+        "root_cause": false,
+        "root_class": false,
+        "root_consequence": false,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.0909
+    },
+    {
+      "cve": "CVE-2024-3674",
+      "exact_match": false,
+      "per_axis_agreement": {
+        "chain_length": false,
+        "failure_set": false,
+        "root_cause": false,
+        "root_class": false,
+        "root_consequence": false,
+        "root_operation": false,
+        "sink_cause": false,
+        "sink_class": false,
+        "sink_consequence": false,
+        "sink_operation": false
+      },
+      "structural_similarity_S": 0.0133
+    }
+  ],
+  "summary": {
+    "exact_match_rate": 0.0,
+    "exact_match_wilson95": [
+      0.0,
+      0.2153
+    ],
+    "mean_structural_similarity_S": 0.1694,
+    "n_cves": 14,
+    "per_axis_agreement_rate": {
+      "chain_length": 0.1429,
+      "failure_set": 0.1429,
+      "root_cause": 0.5714,
+      "root_class": 0.0,
+      "root_consequence": 0.3571,
+      "root_operation": 0.2143,
+      "sink_cause": 0.0,
+      "sink_class": 0.0,
+      "sink_consequence": 0.0,
+      "sink_operation": 0.2143
+    }
+  }
+}
